@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 456" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Average frames per second of five engines on a moto e15 at 90 Hz, with and without shadows, with the flowers out of view skipped or drawn">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="600" fill="#191919">Average frames per second on a moto e15. The screen allows 90.</text>
+<text x="24" y="54" font-size="13" fill="#5c5c5c">First ports, one phone. Longer is better. A bar is the middle one of five runs.</text>
+<rect x="24" y="68" width="14" height="12" rx="2" fill="#257de0"/><text x="44" y="79" font-size="13" fill="#191919">Flowers out of view are skipped</text>
+<rect x="262" y="68" width="14" height="12" rx="2" fill="#a9c4e4"/><text x="282" y="79" font-size="13" fill="#191919">All 2,000 flowers are drawn</text>
+<path d="M476.0 70v8M502.0 70v8M476.0 74H502.0" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".85"/><path d="M476.0 70v8M502.0 70v8" stroke="#191919" stroke-width="1.5" stroke-linecap="round" fill="none"/><line x1="479.2" y1="74" x2="500.0" y2="74" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 3.6"/><text x="512" y="79" font-size="13" fill="#191919">Lowest to highest run, if more than 2 apart</text>
+<text x="24" y="160" font-size="14" font-weight="600" fill="#191919">Defold</text><text x="24" y="176" font-size="12" fill="#5c5c5c">OpenGL ES</text>
+<text x="24" y="218" font-size="14" font-weight="600" fill="#191919">three.js</text><text x="24" y="234" font-size="12" fill="#5c5c5c">WebGL 2 in a WebView</text>
+<text x="24" y="276" font-size="14" font-weight="600" fill="#191919">Godot</text><text x="24" y="292" font-size="12" fill="#5c5c5c">OpenGL ES</text>
+<text x="24" y="334" font-size="14" font-weight="600" fill="#191919">Bevy</text><text x="24" y="350" font-size="12" fill="#5c5c5c">OpenGL ES</text>
+<text x="24" y="392" font-size="14" font-weight="600" fill="#191919">Flutter</text><text x="24" y="408" font-size="12" fill="#5c5c5c">flutter_scene, OpenGL ES</text>
+<text x="188" y="118" font-size="13" font-weight="600" fill="#191919">With shadows</text>
+<line x1="188.0" y1="128" x2="188.0" y2="422" stroke="#e7e7e7"/><text x="188.0" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">0</text>
+<line x1="284.7" y1="128" x2="284.7" y2="422" stroke="#e7e7e7"/><text x="284.7" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">30</text>
+<line x1="381.3" y1="128" x2="381.3" y2="422" stroke="#e7e7e7"/><text x="381.3" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">60</text>
+<line x1="478.0" y1="128" x2="478.0" y2="422" stroke="#e7e7e7"/><text x="478.0" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">90</text>
+<path d="M188 142.0H470.6q4 0 4 4v10q0 4 -4 4H188z" fill="#257de0"/>
+<text x="482.6" y="156.0" font-size="13" fill="#191919">89</text>
+<path d="M188 162.0H392.3q4 0 4 4v10q0 4 -4 4H188z" fill="#a9c4e4"/>
+<text x="404.3" y="176.0" font-size="13" fill="#191919">65</text>
+<path d="M188 200.0H451.0q4 0 4 4v10q0 4 -4 4H188z" fill="#257de0"/>
+<text x="463.0" y="214.0" font-size="13" fill="#191919">83</text>
+<path d="M188 220.0H314.3q4 0 4 4v10q0 4 -4 4H188z" fill="#a9c4e4"/>
+<text x="326.3" y="234.0" font-size="13" fill="#191919">40</text>
+<path d="M188 258.0H369.7q4 0 4 4v10q0 4 -4 4H188z" fill="#257de0"/>
+<text x="381.7" y="272.0" font-size="13" fill="#191919">58</text>
+<path d="M188 278.0H274.6q4 0 4 4v10q0 4 -4 4H188z" fill="#a9c4e4"/>
+<text x="286.6" y="292.0" font-size="13" fill="#191919">28</text>
+<path d="M188 316.0H301.9q4 0 4 4v10q0 4 -4 4H188z" fill="#257de0"/>
+<text x="313.9" y="330.0" font-size="13" fill="#191919">37</text>
+<path d="M188 336.0H259.7q4 0 4 4v10q0 4 -4 4H188z" fill="#a9c4e4"/>
+<text x="271.7" y="350.0" font-size="13" fill="#191919">23</text>
+<path d="M188 374.0H266.8q4 0 4 4v10q0 4 -4 4H188z" fill="#257de0"/>
+<text x="278.8" y="388.0" font-size="13" fill="#191919">26</text>
+<path d="M188 394.0H246.3q4 0 4 4v10q0 4 -4 4H188z" fill="#a9c4e4"/>
+<text x="258.3" y="408.0" font-size="13" fill="#191919">19</text>
+<text x="524" y="118" font-size="13" font-weight="600" fill="#191919">Without shadows</text>
+<line x1="524.0" y1="128" x2="524.0" y2="422" stroke="#e7e7e7"/><text x="524.0" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">0</text>
+<line x1="620.7" y1="128" x2="620.7" y2="422" stroke="#e7e7e7"/><text x="620.7" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">30</text>
+<line x1="717.3" y1="128" x2="717.3" y2="422" stroke="#e7e7e7"/><text x="717.3" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">60</text>
+<line x1="814.0" y1="128" x2="814.0" y2="422" stroke="#e7e7e7"/><text x="814.0" y="440" font-size="12" fill="#5c5c5c" text-anchor="middle">90</text>
+<path d="M524 142.0H807.6q4 0 4 4v10q0 4 -4 4H524z" fill="#257de0"/>
+<text x="819.6" y="156.0" font-size="13" fill="#191919">89</text>
+<path d="M524 162.0H757.4q4 0 4 4v10q0 4 -4 4H524z" fill="#a9c4e4"/>
+<path d="M736.4 167.0v8M766.7 167.0v8M736.4 171.0H766.7" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".85"/><path d="M736.4 167.0v8M766.7 167.0v8" stroke="#191919" stroke-width="1.5" stroke-linecap="round" fill="none"/><line x1="739.6" y1="171.0" x2="764.7" y2="171.0" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 3.6"/>
+<text x="774.7" y="176.0" font-size="13" fill="#191919">74</text>
+<path d="M524 200.0H810.0q4 0 4 4v10q0 4 -4 4H524z" fill="#257de0"/>
+<text x="822.0" y="214.0" font-size="13" fill="#191919">90</text>
+<path d="M524 220.0H679.9q4 0 4 4v10q0 4 -4 4H524z" fill="#a9c4e4"/>
+<text x="691.9" y="234.0" font-size="13" fill="#191919">50</text>
+<path d="M524 258.0H717.7q4 0 4 4v10q0 4 -4 4H524z" fill="#257de0"/>
+<text x="729.7" y="272.0" font-size="13" fill="#191919">61</text>
+<path d="M524 278.0H617.1q4 0 4 4v10q0 4 -4 4H524z" fill="#a9c4e4"/>
+<text x="629.1" y="292.0" font-size="13" fill="#191919">30</text>
+<path d="M524 316.0H661.9q4 0 4 4v10q0 4 -4 4H524z" fill="#257de0"/>
+<path d="M655.7 321.0v8M668.6 321.0v8M655.7 325.0H668.6" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".85"/><path d="M655.7 321.0v8M668.6 321.0v8" stroke="#191919" stroke-width="1.5" stroke-linecap="round" fill="none"/><line x1="658.9" y1="325.0" x2="666.6" y2="325.0" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 3.6"/>
+<text x="676.6" y="330.0" font-size="13" fill="#191919">44</text>
+<path d="M524 336.0H604.3q4 0 4 4v10q0 4 -4 4H524z" fill="#a9c4e4"/>
+<text x="616.3" y="350.0" font-size="13" fill="#191919">26</text>
+<path d="M524 374.0H638.2q4 0 4 4v10q0 4 -4 4H524z" fill="#257de0"/>
+<text x="650.2" y="388.0" font-size="13" fill="#191919">37</text>
+<path d="M524 394.0H599.2q4 0 4 4v10q0 4 -4 4H524z" fill="#a9c4e4"/>
+<text x="611.2" y="408.0" font-size="13" fill="#191919">25</text>
+</svg>

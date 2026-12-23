@@ -1,0 +1,12 @@
+== godot  before: load 21.84 16.25 24.35, 62.47% idle
+   exit 0  after: load 20.41 17.81 24.35, 79.25% idle
+== threejs  before: load 18.43 17.55 24.10, 77.43% idle
+   exit 0  after: load 16.13 17.44 23.60, 69.83% idle
+== threejs-vsync  before: load 14.21 16.95 23.29, 70.45% idle
+   exit 0  after: load 9.33 14.91 22.05, 77.27% idle
+== bevy  before: load 7.81 14.20 21.63, 76.50% idle
+   exit 0  after: load 11.78 13.85 20.93, 65.93% idle
+== flutter  before: load 20.03 15.63 21.41, 71.37% idle
+   exit 0  after: load 17.83 17.23 21.43, 71.68% idle
+== defold  before: load 15.68 16.77 21.20, 71.56% idle
+   exit 0  after: load 10.18 14.76 19.95, 84.89% idle

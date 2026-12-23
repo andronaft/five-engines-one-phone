@@ -1,0 +1,26 @@
+#version 140
+in highp vec4 position;
+in mediump vec3 normal;
+in mediump vec3 color;
+
+out highp vec3 var_wpos;
+out highp vec3 var_spos;
+out mediump vec3 var_normal;
+out mediump vec3 var_color;
+
+uniform vs_uniforms
+{
+    highp mat4 mtx_view;
+    highp mat4 mtx_proj;
+    highp mat4 mtx_sun;     // world -> shadow map (0..1 on every axis)
+};
+
+void main()
+{
+    // chunk game objects sit at the origin: vertices are already in world space
+    var_wpos = position.xyz;
+    var_spos = (mtx_sun * vec4(position.xyz + normal * 0.05, 1.0)).xyz; // 5 cm normal offset against acne
+    var_normal = normal;
+    var_color = color;
+    gl_Position = mtx_proj * mtx_view * vec4(position.xyz, 1.0);
+}

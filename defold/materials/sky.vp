@@ -1,0 +1,8 @@
+#version 140
+in highp vec4 position;   // a full-screen triangle in clip space
+out highp vec2 var_ndc;
+void main()
+{
+    var_ndc = position.xy;
+    gl_Position = vec4(position.xy, 0.999, 1.0);
+}

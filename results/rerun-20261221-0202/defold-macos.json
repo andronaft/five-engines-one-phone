@@ -1,0 +1,55 @@
+{
+ "noise_test": true,
+ "draw_calls_source": "rmtp_DrawCalls from profiler.dump_frame() at t = 25 s in a debug run of the same build (release builds have no profiler)",
+ "language": "Lua (LuaJIT LuaJIT 2.1.1763668258, jit true)",
+ "draw_calls": 56,
+ "triangles_end": 97570,
+ "mem_mb": {
+  "lua_heap_end": 23.971827507019,
+  "end": 143.4,
+  "source": "process RSS from ps, sampled once a second (release build has no profiler module)",
+  "peak": 157.4,
+  "rss_peak_mb": 157.4,
+  "rss_last_sample_mb": 143.4,
+  "rss_source": "ps -o rss sampled once a second by bench.sh"
+ },
+ "chunks_meshed": 190,
+ "engine": "defold",
+ "flowers_ms": 27.385950088501,
+ "density_ms": 58.573961257935,
+ "frames": 13967,
+ "notes": "macOS: Metal is the only graphics adapter in the stock 1.14.2 engine and presentation stays locked to the 120 Hz display even with display.vsync=0, swap_interval=0 (also tried update_frequency=1000, fullscreen=1), so frame_ms p50 ~8.4 ms is the display cap; cpu_ms_per_frame shows the real cost. The engine HTTP API reports a 2560x1440 drawable for the 1280x720 window (Retina 2x although high_dpi=0). Meshing runs on the main thread in Lua (no Lua threads in Defold): start-up meshing is time-sliced at 8 ms per frame; each dig re-meshes synchronously inside the frame of the dig, so the new mesh is drawn in that same frame (avg_frames 1 = shown at the end of that frame). Frame times from socket.gettime() deltas between update() calls. Flowers: 2000 model components drawn instanced (1 draw call, per-instance tint via a material vertex attribute). No built-in shadow maps in Defold; not implemented.",
+ "startup_ms": 651.48510742188,
+ "shadows": false,
+ "cpu_ms_per_frame": {
+  "max": 10.05,
+  "p50": 1.1019999999999,
+  "p95": 1.4470000000006,
+  "p99": 2.0020000000001,
+  "what": "process CPU time per frame from os.clock() deltas, all threads (main, sound, graphics driver)"
+ },
+ "vsync": "display.vsync=0, swap_interval=0, update_frequency=0",
+ "world_mesh_ms": 307.95192718506,
+ "world_mesh_cpu_ms": 258.71801376343,
+ "renderer": "metal 2.2",
+ "version": "1.14.2 (6e41e89fcf)",
+ "window": "2560x1440 (render.get_window_*)",
+ "triangles_total": 96476,
+ "threads_for_meshing": false,
+ "device": "  / Darwin 25.6.0",
+ "platform": "macos",
+ "frame_ms": {
+  "max": 134.51409339905,
+  "p99": 12.933969497681,
+  "p50": 3.4730434417725,
+  "p95": 9.5078945159912
+ },
+ "dig_latency": {
+  "remesh_cpu_max_ms": 6.1631202697754,
+  "remesh_cpu_avg_ms": 2.8727253278097,
+  "count": 60,
+  "avg_frames": 1,
+  "max_ms": 10.796785354614,
+  "avg_ms": 4.1248122851054
+ }
+}

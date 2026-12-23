@@ -1,0 +1,10 @@
+== godot  before: 34.66 27.74 21.04
+   exit 0  after: 31.83 28.98 22.21
+== threejs  before: 31.83 28.98 22.21
+   exit 0  after: 26.49 27.89 22.39
+== bevy  before: 26.49 27.89 22.39
+   exit 0  after: 43.34 32.03 24.49
+== flutter  before: 43.34 32.03 24.49
+   exit 0  after: 59.03 44.58 30.73
+== defold  before: 59.03 44.58 30.73
+   exit 0  after: 66.37 52.08 35.51

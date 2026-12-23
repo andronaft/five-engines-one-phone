@@ -1,0 +1,4 @@
+material: "/materials/sky.material"
+vertices: "/assets/sky.buffer"
+primitive_type: PRIMITIVE_TRIANGLES
+position_stream: "position"

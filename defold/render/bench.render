@@ -1,0 +1,5 @@
+script: "/render/bench.render_script"
+render_resources {
+  name: "depth"
+  path: "/materials/depth.material"
+}

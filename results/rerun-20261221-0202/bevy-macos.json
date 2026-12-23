@@ -1,0 +1,20 @@
+{
+  "engine": "bevy",
+  "version": "0.20.1",
+  "language": "Rust",
+  "platform": "macos",
+  "device": "MacBookPro18,2 Apple M1 Max (macOS 26.6.2)",
+  "renderer": "wgpu Metal Apple M1 Max",
+  "frames": 3270,
+  "frame_ms": {"p50": 16.660, "p95": 28.711, "p99": 76.477, "max": 234.474},
+  "startup_ms": 580.8,
+  "world_mesh_ms": 13.2,
+  "chunks_meshed": 190,
+  "triangles_total": 96476,
+  "dig_latency": {"avg_ms": 65.05, "max_ms": 249.50, "avg_frames": 1.98},
+  "mem_mb": {"peak": 296.0, "end": 229.1, "source": "process RSS"},
+  "draw_calls": null,
+  "threads_for_meshing": true,
+  "shadows": true,
+  "notes": "Bevy 0.20.1 default features, release build. frame_ms from std::time::Instant between consecutive First-schedule runs. startup_ms = Rust main() entry to the end of the first render-world Render system (render commands submitted), so process exec/dyld before main() is not included. mem = process RSS (mach task_info resident_size on macOS, /proc/self/statm on Android) sampled 4x/s. Meshing on AsyncComputeTaskPool (surface nets, flat shaded); density grid 8.6 ms on ComputeTaskPool. dig latency = dig call -> end of the render-world Render system of the frame whose extract carried all re-meshed chunks (submission, not scan-out); 60 of 60 digs measured. triangles_total = terrain after the initial meshing; terrain at end 97612; flowers 2000 x 192 tris = 384000 more. Flowers: one Mesh + one ExtendedMaterial + MeshTag per entity, batched by Bevy's automatic instancing (GPU preprocessing). Bevy does not report draw calls; its Opaque3d phase held at most 4 multi-draw batch sets, 0 batchable bins, 0 unbatchable entities (each multi-draw set = 1 multi_draw_indirect call, one indirect draw per distinct mesh inside it; the 2,000 flowers are one bin = one indirect draw with 2,000 instances). Shadows: directional cascaded shadow map (2 cascades, 60 m). Tonemapping off, MSAA off, fog linear 35-140 m. Screen locked during the run: no."
+}

@@ -1,0 +1,20 @@
+apk threejs/out/lantern-threejs-debug.apk 5097019 bytes
+threejs/out/lantern-threejs-debug.apk: 1 file pushed, 0 skipped. 46.3 MB/s (5097019 bytes in 0.105s)
+Performing Push Install
+Success
+host load 28.51 56.20 71.88
+Starting: Intent { cmp=study.lanternplanet.threejs/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: study.lanternplanet.threejs/.MainActivity
+TotalTime: 4090
+WaitTime: 4111
+Complete
+shot 6 at 6
+t=19s  TOTAL PSS: 346961 TOTAL RSS: 349180 TOTAL SWAP PSS: 33018
+shot 28 at 28
+t=39s  TOTAL PSS: 347735 TOTAL RSS: 352000 TOTAL SWAP PSS: 31531
+shot 50 at 50
+t=59s  TOTAL PSS: 361254 TOTAL RSS: 368180 TOTAL SWAP PSS: 27286
+launch 1797819812.308
+         1797819878.151 24071 24071 I Capacitor/Console: File: https://localhost/assets/index-_oj7Rzsv.js - Line 4235 - Msg: BENCH_RESULT {"engine":"three.js","version":"r187","language":"TypeScript (Vite 8, browser JS)","platform":"android","device":"Mozilla/5.0 (Linux; Android 14; moto e15 Build/UUTBS34.40-41-11; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36","renderer":"WebGL2: Mali-G52 MC2","frames":1710,"frame_ms":{"p50":33.3,"p95":33.4,"p99":66.3,"max":441.6},"fps_avg":29.5,"frame_cpu_ms":{"p50":10.3,"p95":20,"p99":26.3,"max":180.3},"startup_ms":3179.8,"startup_marks_ms":{"module_start":818.8,"density_done":2431.7,"flowers_done":2509.1,"first_raf":2680.1,"first_render_done":3179.8},"world_mesh_ms":1817.1,"density_ms":818.1,"chunks_meshed":209,"triangles_total":474128,"triangles":{"terrain_end":97612,"flowers":376000,"keeper":516,"sky":1024},"dig_latency":{"avg_ms":39.45,"max_ms":82.4,"avg_frames":2.03,"digs":60},"mem_mb":{"peak":9.5,"end":9.5,"source":"performance.memory.usedJSHeapSize (JS heap only)"},"draw_calls":116,"draw_calls_last":110,"triangles_rendered_last_frame":431464,"threads_for_meshing":true,"mesh_workers":7,"shadows":true,"pixel_ratio":1.75,"canvas_px":[1603,719],"notes":""}

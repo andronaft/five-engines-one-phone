@@ -1,0 +1,38 @@
+apk flutter/out/lantern_flutter-armeabi-v7a.apk 20885103 bytes
+flutter/out/lantern_flutter-armeabi-v7a.apk: 1 file pushed, 0 skipped. 52.5 MB/s (20885103 bytes in 0.379s)
+Performing Push Install
+Success
+host load 113.28 142.20 97.09
+Starting: Intent { cmp=dev.lanternroot.lantern_flutter/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: dev.lanternroot.lantern_flutter/.MainActivity
+TotalTime: 3788
+WaitTime: 3868
+Complete
+shot 6 at 8
+t=19s  TOTAL PSS: 380944 TOTAL RSS: 331060 TOTAL SWAP PSS: 79695
+shot 28 at 28
+t=39s  TOTAL PSS: 463126 TOTAL RSS: 420228 TOTAL SWAP PSS: 73761
+t=49s  TOTAL PSS: 478041 TOTAL RSS: 432892 TOTAL SWAP PSS: 75982
+shot 50 at 51
+launch 1797819191.719
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"engine":"flutter"}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"version":"Flutter 3.47.8 (Dart 3.13.7) + flutter_scene 0.25.1"}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"language":"Dart"}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"platform":"android"}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"device":"localhost"}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"renderer":"Impeller, Flutter GPU, flutter_scene"}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"frames":785}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"frame_ms":{"p50":82.96,"p95":150.03,"p99":173.56,"max":198.31}}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"startup_ms":9581}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"world_mesh_ms":298.4}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"chunks_meshed":190}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"triangles_total":441612}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"dig_latency":{"avg_ms":103.87,"max_ms":181.25,"avg_frames":6.25}}
+         1797819263.531 16627 16627 I flutter : BENCH_PART {"mem_mb":{"peak":453.09,"end":418.68}}
+         1797819263.532 16627 16627 I flutter : BENCH_PART {"draw_calls":118}
+         1797819263.532 16627 16627 I flutter : BENCH_PART {"threads_for_meshing":true}
+         1797819263.532 16627 16627 I flutter : BENCH_PART {"shadows":true}
+         1797819263.532 16627 16627 I flutter : BENCH_PART {"extra":{"first_flutter_frame_ms":2236,"grid_ms":3193.13,"flora_ms":1389.08,"terrain_triangles":97612,"flower_triangles_each":172,"mesher_isolates":4,"frame_timing_frames":777,"frame_work_ms_build_plus_raster":{"p50":82.56,"p95":152.14,"p99":171.14,"max":254.7},"frame_build_ms":{"p50":12.75,"p95":30.76,"p99":61.51,"max":101.82},"frame_raster_ms":{"p50":77.69,"p95":133.65,"p99":147.63,"max":228.84},"frame_total_span_ms":{"p50":117.8,"p95":258.29,"p99":298.39,"max":375.55},"vsync_interval_ms":{"p50":83.19,"p95":154.54,"p99":176.66,"max":317.03},"dig_latency_ui_ms_avg":3.47,"digs_measured":60,"draw_calls_max":288,"rss_peak_sampled_mb":444.65,"bench_seconds":60.09,"lifecycle_events":[],"spikes_over_50ms":["0.32:282","0.46:94","0.64:137","0.77:100","0.90:89","1.04:99","1.19:99","1.53:316","1.59:66","1.77:157","1.88:111","2.04:133","2.14:100","2.26:111","2.39:111","2.55:144","2.66:110","2.84:154","2.95:107","3.12:137","3.22:100","3.38:149","3.48:100","3.61:116","3.78:133","3.91:133","4.08:167","4.16:82
+         1797819263.532 16627 16627 I flutter : BENCH_PART_END

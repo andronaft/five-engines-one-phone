@@ -1,0 +1,69 @@
+script: "/main/hud.gui_script"
+fonts {
+  name: "default"
+  font: "/builtins/fonts/default.font"
+}
+nodes {
+  position {
+    x: 12.0
+    y: 708.0
+  }
+  size {
+    x: 900.0
+    y: 30.0
+  }
+  type: TYPE_TEXT
+  text: "fps"
+  font: "default"
+  id: "stats"
+  pivot: PIVOT_NW
+  xanchor: XANCHOR_LEFT
+  yanchor: YANCHOR_TOP
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  adjust_mode: ADJUST_MODE_FIT
+}
+nodes {
+  position {
+    x: 1180.0
+    y: 60.0
+  }
+  size {
+    x: 160.0
+    y: 72.0
+  }
+  color {
+    x: 0.64
+    y: 0.18
+    z: 0.32
+  }
+  type: TYPE_BOX
+  id: "dig"
+  xanchor: XANCHOR_RIGHT
+  yanchor: YANCHOR_BOTTOM
+  adjust_mode: ADJUST_MODE_FIT
+}
+nodes {
+  size {
+    x: 160.0
+    y: 72.0
+  }
+  type: TYPE_TEXT
+  text: "Dig"
+  font: "default"
+  id: "dig_label"
+  parent: "dig"
+  adjust_mode: ADJUST_MODE_FIT
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

@@ -1,0 +1,23 @@
+apk bevy/out/lantern_bevy-armeabi-v7a.apk 44450158 bytes
+bevy/out/lantern_bevy-armeabi-v7a.apk: 1 file pushed, 0 skipped. 66.8 MB/s (44450158 bytes in 0.635s)
+Performing Push Install
+Success
+host load 174.19 152.01 88.88
+Starting: Intent { cmp=com.lanternroot.enginestudy.bevy/android.app.NativeActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.lanternroot.enginestudy.bevy/android.app.NativeActivity
+TotalTime: 3920
+WaitTime: 3966
+Complete
+shot 6 at 6
+t=9s  TOTAL PSS: 81207 TOTAL RSS: 107208 TOTAL SWAP PSS: 8947
+t=19s  TOTAL PSS: 91067 TOTAL RSS: 121568 TOTAL SWAP PSS: 7354
+shot 28 at 28
+t=39s  TOTAL PSS: 87505 TOTAL RSS: 117520 TOTAL SWAP PSS: 7761
+t=49s  TOTAL PSS: 87467 TOTAL RSS: 117520 TOTAL SWAP PSS: 7761
+shot 50 at 50
+t=59s  TOTAL PSS: 87443 TOTAL RSS: 117520 TOTAL SWAP PSS: 7761
+no result line in 85 s
+launch 1797819014.723
+         1797819023.578 14548 14570 I RustStdoutStderr: thread 'Compute Task Pool (2)' (14578) panicked at ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-hal-30.0.2/src/vulkan/descriptor.rs:208:55:

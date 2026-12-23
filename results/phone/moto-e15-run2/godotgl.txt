@@ -1,0 +1,24 @@
+apk godot/out/godot-study-gl-debug.apk 55534888 bytes
+godot/out/godot-study-gl-debug.apk: 1 file pushed, 0 skipped. 30.6 MB/s (55534888 bytes in 1.729s)
+Performing Push Install
+Success
+host load 17.22 18.84 39.84
+Starting: Intent { cmp=com.dredev.enginestudy.godot/com.godot.game.GodotAppLauncher }
+Status: ok
+LaunchState: COLD
+Activity: com.dredev.enginestudy.godot/com.godot.game.GodotApp
+TotalTime: 2875
+WaitTime: 2892
+Complete
+shot 6 at 6
+t=9s  TOTAL PSS: 405528 TOTAL RSS: 383144 TOTAL SWAP PSS: 55533
+t=19s  TOTAL PSS: 381575 TOTAL RSS: 361988 TOTAL SWAP PSS: 54016
+shot 28 at 28
+t=39s  TOTAL PSS: 378099 TOTAL RSS: 358888 TOTAL SWAP PSS: 53824
+t=49s  TOTAL PSS: 411270 TOTAL RSS: 388664 TOTAL SWAP PSS: 56834
+shot 50 at 51
+launch 1797820503.469
+         1797820520.881 32059 32097 I godot   : FIRST_FRAME 15405
+         1797820520.881 32059 32097 I godot   : FIRST_FRAME_UNIX_MS 1797820520881
+         1797820520.978 32059 32097 I godot   : WORLD_MESHED 6831 ms
+         1797820580.952 32059 32097 I godot   : BENCH_JSON {"chunks_meshed":190,"density_ms":2880.961,"device":"moto e15 / MT6769V/CB / 8 threads","dig_latency":{"avg_frames":2.33333333333333,"avg_ms":102.485016666667,"max_ms":139.359,"measured":60},"draw_calls":{"avg":76.938654353562,"max":155,"source":"Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME, includes shadow passes"},"engine":"godot","flower_triangles":160,"frame_ms":{"max":653.84,"p50":36.871,"p95":46.865,"p99":50.854},"frames":1516,"gpu_ms":{"max":0.0,"p50":0.0,"p95":0.0,"p99":0.0},"language":"GDScript","main_thread_cpu_ms":{"max":648.466012207031,"p50":7.92800021362305,"p95":24.1989997558594,"p99":39.4949990844727},"mem_mb":{"end":53.740138053894,"peak":54.2479152679443,"source":"Performance.MEMORY_STATIC (engine heap; 0 in release builds)"},"notes":"Density grid and surface nets in GDScript on WorkerThreadPool (one task per chunk); ArrayMesh created on the main thread. Flowers: one MultiMeshInstance3D (no shadow casting). startup_ms = engine clock (starts at process init) when the first frame h

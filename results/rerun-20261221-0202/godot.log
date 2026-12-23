@@ -1,0 +1,1 @@
+{"frames": 8036, "frame_ms": {"max": 1019.129, "p50": 6.877, "p95": 7.652, "p99": 9.288}, "startup_ms": 2014, "world_mesh_ms": 213.629, "dig_latency": {"avg_frames": 0.566666666666667, "avg_ms": 11.29, "max_ms": 36.378, "measured": 60}, "mem_mb": {"peak": 264.8, "end": 148.8, "source": "process RSS (ps), sampled every 0.25 s by bench.sh"}}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Lantern Planet mini (three.js)</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      #hud { position: fixed; top: 6px; left: 8px; color: #fff; font: 14px/1.2 monospace; text-shadow: 0 1px 2px #000; pointer-events: none; }
+      #dig { position: fixed; right: 16px; bottom: 16px; padding: 12px 22px; font: 16px sans-serif; border-radius: 10px; border: 0; background: #ffd27a; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">…</div>
+    <button id="dig">Dig</button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

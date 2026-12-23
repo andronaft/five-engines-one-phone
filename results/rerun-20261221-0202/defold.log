@@ -1,0 +1,4 @@
+DRAW_CALLS 56
+RSS_KB peak/last 161216 146816
+mem_mb {'lua_heap_end': 23.971827507019, 'end': 143.4, 'source': 'process RSS from ps, sampled once a second (release build has no profiler module)', 'peak': 157.4, 'rss_peak_mb': 157.4, 'rss_last_sample_mb': 143.4, 'rss_source': 'ps -o rss sampled once a second by bench.sh'}
+RESULT ~/Desktop/mobile_sub_app/engine-study-3d/defold/../results/defold-macos.json

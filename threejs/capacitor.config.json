@@ -1,0 +1,8 @@
+{
+  "appId": "study.lanternplanet.threejs",
+  "appName": "Lantern Planet three.js",
+  "webDir": "dist",
+  "loggingBehavior": "production",
+  "android": { "webContentsDebuggingEnabled": false },
+  "plugins": { "SystemBars": { "insetsHandling": "disable", "hidden": true } }
+}

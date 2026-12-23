@@ -1,0 +1,5 @@
+FIRST_FLUTTER_FRAME 387
+WORLD grid_ms=282.7 mesh_ms=34.0 chunks=190 tris=96476 workers=4 flora_ms=116.0
+FIRST_FRAME 846
+wrote ~/Desktop/mobile_sub_app/engine-study-3d/results/flutter-macos.json
+frame_ms {'p50': 8.34, 'p95': 9.76, 'p99': 49.97, 'max': 109.08} startup_ms 846 mem {'peak': 213.83, 'end': 122.64} dig {'avg_ms': 7.98, 'max_ms': 79.15, 'avg_frames': 1.62} draws 113

@@ -1,0 +1,74 @@
+{
+  "engine": "three.js",
+  "version": "r187",
+  "language": "TypeScript (Vite 8, browser JS)",
+  "platform": "macos-chrome",
+  "device": "MacBookPro18,2 Apple M1 Max, 64 GB, macOS 26.6.2, Chrome 159.0.8154.108",
+  "renderer": "WebGL2: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "frames": 6961,
+  "frame_ms": {
+    "p50": 8.32,
+    "p95": 10.175,
+    "p99": 10.33,
+    "max": 10.38
+  },
+  "fps_avg": 120,
+  "frame_cpu_ms": {
+    "p50": 0.51,
+    "p95": 0.665,
+    "p99": 1.305,
+    "max": 2.255
+  },
+  "startup_ms": 231,
+  "startup_marks_ms": {
+    "module_start": 33.2,
+    "density_done": 162.5,
+    "flowers_done": 171,
+    "first_raf": 179.3,
+    "first_render_done": 231
+  },
+  "world_mesh_ms": 108.6,
+  "density_ms": 113.9,
+  "chunks_meshed": 209,
+  "triangles_total": 474128,
+  "triangles": {
+    "terrain_end": 97612,
+    "flowers": 376000,
+    "keeper": 516,
+    "sky": 1024
+  },
+  "dig_latency": {
+    "avg_ms": 8.36,
+    "max_ms": 10.49,
+    "avg_frames": 2,
+    "digs": 60
+  },
+  "mem_mb": {
+    "peak": 806.4,
+    "end": 681.6,
+    "source": "RSS sum of the whole Chrome process tree (browser, GPU, renderer, utility), sampled every 0.5 s"
+  },
+  "draw_calls": 116,
+  "draw_calls_last": 104,
+  "triangles_rendered_last_frame": 428612,
+  "threads_for_meshing": true,
+  "mesh_workers": 8,
+  "shadows": true,
+  "pixel_ratio": 1,
+  "canvas_px": [
+    1280,
+    720
+  ],
+  "notes": "startup_ms = performance.now() after the first render() call returns (from the navigation start of the page, not browser launch); startup_ms_wall has the browser-launch and page-load figures. frame_ms = deltas between requestAnimationFrame timestamps. rAF is locked to the display refresh in this run. draw_calls = max per-frame renderer.info.render.calls after warm-up, including the shadow-map pass. Meshing and density generation run in Web Workers (typed arrays transferred). mem_mb_js_heap is performance.memory (JS heap only); mem_mb_uasm_end is performance.measureUserAgentSpecificMemory() at the end.",
+  "vsync": "on (requestAnimationFrame follows the display)",
+  "mem_mb_js_heap": {
+    "peak": 2.9,
+    "end": 2.9,
+    "source": "performance.memory.usedJSHeapSize (JS heap only)"
+  },
+  "mem_mb_uasm_end": 38.1,
+  "startup_ms_wall": {
+    "launch_to_first_frame": 933,
+    "goto_to_first_frame": 275
+  }
+}

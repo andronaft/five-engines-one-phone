@@ -1,0 +1,31 @@
+== threejs
+apk threejs/out/lantern-threejs-debug.apk 5097020 bytes
+Performing Streamed Install
+Success
+activity study.lanternplanet.threejs/.MainActivity
+Starting: Intent { cmp=study.lanternplanet.threejs/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: study.lanternplanet.threejs/.MainActivity
+TotalTime: 1256
+WaitTime: 1258
+Complete
+t=5s pid=25995  TOTAL 90677 58660 8932 1194 218212 40390 31466 4956
+t=11s pid=25995  TOTAL 90535 53872 14652 115 216960 40818 31432 5500
+t=16s pid=25995  TOTAL 91209 54384 14656 117 217664 41581 32253 5449
+t=21s pid=25995  TOTAL 91550 54640 14656 117 218092 42093 32501 5428
+t=26s pid=25995  TOTAL 91977 54848 14596 117 218784 42349 32670 5409
+t=32s pid=25995  TOTAL 92325 55060 14636 118 219132 42603 32713 5615
+t=38s pid=25995  TOTAL 92487 55144 14636 118 219372 42858 32793 5619
+t=43s pid=25995  TOTAL 93683 56200 14696 118 220648 43371 33506 5556
+t=48s pid=25995  TOTAL 93027 55540 14696 118 219996 43627 33594 5716
+t=53s pid=25995  TOTAL 93413 55916 14696 118 220392 44139 34215 5399
+t=58s pid=25995  TOTAL 93922 56424 14696 119 220888 44651 34792 5405
+t=64s pid=25995  TOTAL 94606 57100 14700 119 221528 42336 35415 2741
+t=69s pid=25995  TOTAL 102415 55112 30988 127 217188 42189 25116 12933
+t=74s pid=25995  TOTAL 102311 55004 30988 127 217088 42168 25055 12973
+t=79s pid=25995  TOTAL 102979 55628 30988 127 217800 42168 25023 12981
+12-20 12:49:32.250 25995 25995 I Capacitor/Console: File: https://localhost/assets/index-CgKoZ1fl.js - Line 4235 - Msg: FIRST_FRAME 1546.8
+12-20 12:49:33.558 25995 25995 I Capacitor/Console: File: https://localhost/assets/index-CgKoZ1fl.js - Line 4235 - Msg: WORLD_MESHED 1371.7 ms, 209 chunks
+12-20 12:50:32.185 25995 25995 I Capacitor/Console: File: https://localhost/assets/index-CgKoZ1fl.js - Line 4235 - Msg: BENCH_RESULT {"engine":"three.js","version":"r187","language":"TypeScript (Vite 8, browser JS)","platform":"android","device":"Mozilla/5.0 (Linux; Android 13; sdk_gphone64_arm64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36","renderer":"WebGL2: Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))","frames":367,"frame_ms":{"p50":150,"p95":300,"p99":350,"max":383.334},"fps_avg":6.3,"frame_cpu_ms":{"p50":11.213,"p95":28.212,"p99":51.614,"max":79.546},"startup_ms":1546.8,"startup_marks_ms":{"module_start":512,"density_done":1285.4,"flowers_done":1318.7,"first_raf":1350.7,"first_render_done":1546.8},"world_mesh_ms":1371.7,"density_ms":268.2,"chunks_meshed":209,"triangles_total":474128,"triangles":{"terrain_end":97612,"flowers":376000,"keeper":516,"sky":1024},"dig_latency":{"avg_ms":135.67,"max_ms":365,"avg_frames":2,"digs":60},"mem_mb":{"peak":9.5,"end":9.5,"source":"performance.memory.usedJSHeapSize (JS heap only)"},"draw_calls":92,"draw_calls_last":83,"triangles_rendered_last_frame":417836,"threads_for_meshing":true,"mesh_workers":3,"shadows":true,"pixel_ratio":2.625,"canvas_px":[1081,2210],"notes":""}
+done threejs

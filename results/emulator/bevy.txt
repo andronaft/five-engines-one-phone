@@ -1,0 +1,6 @@
+== bevy
+apk bevy/out/lantern_bevy-arm64-v8a.apk 68018540 bytes
+adb: failed to install bevy/out/lantern_bevy-arm64-v8a.apk: Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]
+Performing Streamed Install
+install failed
+Bevy APK (68 MB arm64) did not fit on the shared emulator: INSTALL_FAILED_INSUFFICIENT_STORAGE with 476 MB free; other apps on it are not ours to remove. Not run on Android.

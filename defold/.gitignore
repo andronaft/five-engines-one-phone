@@ -1,0 +1,5 @@
+build/
+out/
+.internal/
+debug.keystore
+debug.keystore.pass.txt

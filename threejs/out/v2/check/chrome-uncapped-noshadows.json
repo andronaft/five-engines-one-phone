@@ -1,0 +1,120 @@
+{
+  "engine": "three.js",
+  "version": "r187",
+  "variant": "uncapped",
+  "build": "release",
+  "api": "webgl2",
+  "minute": 1,
+  "frames": 35068,
+  "seconds": 60,
+  "size": [
+    1280,
+    720
+  ],
+  "all": {
+    "p50": 1.6,
+    "p95": 2.3,
+    "p99": 2.8,
+    "max": 12.4
+  },
+  "day": {
+    "p50": 1.6,
+    "p95": 2.3,
+    "p99": 2.8,
+    "max": 9.9
+  },
+  "night": {
+    "p50": 1.6,
+    "p95": 2.3,
+    "p99": 2.8,
+    "max": 12.4
+  },
+  "dig": {
+    "p50": 1.6,
+    "p95": 2.3,
+    "p99": 3,
+    "max": 12.4
+  },
+  "dig_latency": {
+    "avg_ms": 4.32,
+    "max_ms": 9.5,
+    "avg_frames": 2.1,
+    "n": 60
+  },
+  "triangles": 97612,
+  "triangles_flowers": 320000,
+  "triangles_keeper": 516,
+  "world_build_ms": 511.9,
+  "shadows": false,
+  "work_ms": {
+    "all": {
+      "p50": 1.5,
+      "p95": 2.2,
+      "p99": 2.6,
+      "max": 12.2
+    },
+    "day": {
+      "p50": 1.5,
+      "p95": 2.1,
+      "p99": 2.6,
+      "max": 9.6
+    },
+    "night": {
+      "p50": 1.5,
+      "p95": 2.2,
+      "p99": 2.7,
+      "max": 12.2
+    },
+    "dig": {
+      "p50": 1.5,
+      "p95": 2.2,
+      "p99": 2.8,
+      "max": 12.2
+    }
+  },
+  "gpu_ms": {
+    "all": {
+      "p50": 0.55,
+      "p95": 0.902,
+      "p99": 1.182,
+      "max": 4.476
+    },
+    "day": {
+      "p50": 0.551,
+      "p95": 0.906,
+      "p99": 1.204,
+      "max": 4.123
+    },
+    "night": {
+      "p50": 0.547,
+      "p95": 0.896,
+      "p99": 1.143,
+      "max": 4.476
+    },
+    "dig": {
+      "p50": 0.542,
+      "p95": 0.896,
+      "p99": 1.294,
+      "max": 4.476
+    }
+  },
+  "gpu_timer": {
+    "available": true,
+    "ext": "EXT_disjoint_timer_query_webgl2",
+    "samples": 36457,
+    "disjoint": 0,
+    "dropped": 0
+  },
+  "fps_avg": 604.6,
+  "draw_calls_max": 59,
+  "dpr": 1,
+  "loop": "MessageChannel + 1-pixel readPixels (waits for the GPU)",
+  "mem_js_heap_mb": {
+    "peak": 3.8,
+    "end": 3.8
+  },
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "notes": "frame_ms = start-to-start of frames (performance.now at callback start); work_ms = main-thread time of the frame callback including the GPU wait; gpu_ms = timer query around render() if gpu_timer.available. Minute 1 skips scene seconds 0..2. Meshing in Web Workers.",
+  "platform": "macos-chrome",
+  "chrome": "159.0.8154.108"
+}

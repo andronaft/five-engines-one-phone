@@ -1,0 +1,6 @@
+mesh: "/assets/flower.gltf"
+name: "{{NAME}}"
+materials {
+  name: "flower"
+  material: "/materials/flower.material"
+}

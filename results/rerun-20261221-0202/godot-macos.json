@@ -1,0 +1,67 @@
+{
+  "chunks_meshed": 190,
+  "density_ms": 345.489,
+  "device": "MacBookPro18,2 / Apple M1 Max / 10 threads",
+  "dig_latency": {
+    "avg_frames": 0.566666666666667,
+    "avg_ms": 11.29,
+    "max_ms": 36.378,
+    "measured": 60
+  },
+  "draw_calls": {
+    "avg": 65.3127177700348,
+    "max": 144,
+    "source": "Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME, includes shadow passes"
+  },
+  "engine": "godot",
+  "flower_triangles": 160,
+  "frame_ms": {
+    "max": 1019.129,
+    "p50": 6.877,
+    "p95": 7.652,
+    "p99": 9.288
+  },
+  "frames": 8036,
+  "gpu_ms": {
+    "max": 93.6350021362305,
+    "p50": 1.64100003242493,
+    "p95": 9.05900001525879,
+    "p99": 11.9040002822876
+  },
+  "language": "GDScript",
+  "main_thread_cpu_ms": {
+    "max": 3.07600000536442,
+    "p50": 0.272000005364418,
+    "p95": 0.437999997317791,
+    "p99": 0.637999997317791
+  },
+  "mem_mb": {
+    "peak": 264.8,
+    "end": 148.8,
+    "source": "process RSS (ps), sampled every 0.25 s by bench.sh"
+  },
+  "notes": "Density grid and surface nets in GDScript on WorkerThreadPool (one task per chunk); ArrayMesh created on the main thread. Flowers: one MultiMeshInstance3D (no shadow casting). startup_ms = engine clock (starts at process init) when the first frame has been drawn (RenderingServer.frame_post_draw). Dig latency = dig call to frame_post_draw of the frame that shows the last re-meshed chunk.",
+  "platform": "macos",
+  "renderer": "mobile, metal, Apple M1 Max (Apple7)",
+  "shadows": true,
+  "startup_ms": 2014,
+  "threads_for_meshing": true,
+  "triangles_total": 97612,
+  "version": "4.8-stable (official) (6b1d9928d)",
+  "vsync_off": true,
+  "window": "1280x720",
+  "worker_threads": 10,
+  "world_mesh_ms": 213.629,
+  "mem_mb_engine": {
+    "end": 0.0,
+    "peak": 0.0,
+    "source": "Performance.MEMORY_STATIC (engine heap; 0 in release builds)"
+  },
+  "startup_ms_engine_clock": 1281.381,
+  "startup_source": "bench.sh launch to the first frame drawn (wall clock)",
+  "machine_load": {
+    "start": "87.90 59.75 39.69",
+    "end": "57.76 55.97 39.72"
+  },
+  "build": "macOS export, release template, arm64, ad-hoc signed"
+}

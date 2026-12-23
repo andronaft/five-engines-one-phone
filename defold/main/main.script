@@ -1,0 +1,443 @@
+-- Lantern Planet mini, Defold version (SPEC.md + SPEC_V2.md): world, keeper, flowers, camera, sun and the bench.
+local world = require("main.world")
+local noise = require("main.noise")
+local shared = require("main.shared")
+local study = require("main.study")
+
+local TAU = math.pi * 2
+local sqrt, sin, cos, max, min, floor = math.sqrt, math.sin, math.cos, math.max, math.min, math.floor
+local now = socket.gettime
+
+local MINUTE = 60          -- scene seconds; after them the scene starts again
+local WARMUP = 2           -- seconds of the first minute that are not counted
+local MESH_BUDGET = 0.1    -- seconds of start-up meshing per frame (Lua has no threads in Defold)
+local SHADOWS = sys.get_config_int("study.shadows", 0) == 1
+local STOP_AFTER = tonumber(os.getenv and os.getenv("STUDY_MINUTES") or "") -- desktop only; Android never quits
+
+local H_POS, H_NRM, H_COL = hash("position"), hash("normal"), hash("color")
+local DECL3 = {
+	{ name = H_POS, type = buffer.VALUE_TYPE_FLOAT32, count = 3 },
+	{ name = H_NRM, type = buffer.VALUE_TYPE_FLOAT32, count = 3 },
+	{ name = H_COL, type = buffer.VALUE_TYPE_FLOAT32, count = 3 },
+}
+local DECL4 = {
+	{ name = H_POS, type = buffer.VALUE_TYPE_FLOAT32, count = 3 },
+	{ name = H_NRM, type = buffer.VALUE_TYPE_FLOAT32, count = 3 },
+	{ name = H_COL, type = buffer.VALUE_TYPE_FLOAT32, count = 4 },
+}
+
+local function hex(h, a)
+	return vmath.vector4(floor(h / 65536) % 256 / 255, floor(h / 256) % 256 / 255, h % 256 / 255, a or 1)
+end
+-- sRGB colour -> linear (the shaders light in linear space and convert to sRGB once, at the end)
+local function lin1(c) return c <= 0.04045 and c / 12.92 or ((c + 0.055) / 1.055) ^ 2.4 end
+local function linear(c) return vmath.vector4(lin1(c.x), lin1(c.y), lin1(c.z), c.w) end
+local function lerp4(a, b, t) return a + (b - a) * t end
+local function smoothstep(e0, e1, x)
+	local t = min(max((x - e0) / (e1 - e0), 0), 1)
+	return t * t * (3 - 2 * t)
+end
+
+local SKY_H_DAY, SKY_Z_DAY = hex(0xBFE3EE), hex(0x4A9BE0)
+local SKY_H_NIGHT, SKY_Z_NIGHT = hex(0x232F63), hex(0x0A0F2E)
+local LAMP_COL = linear(hex(0xFFD6A0))
+local SUN_COL, AMBIENT = linear(hex(0xFFF4E0)), linear(hex(0x8FA8C8))
+local TINTS = { linear(hex(0xF2C14E)), linear(hex(0xE86A92)), linear(hex(0x9B7BE0)), linear(hex(0xF5F1E8)) } -- godot/flowers.gd
+
+---------------------------------------------------------------- chunk meshes
+local function fill_buffer(nv, out)
+	local n = max(nv, 3) -- an empty chunk keeps one degenerate triangle
+	local buf = buffer.create(n, DECL3)
+	local sp, sn, sc = buffer.get_stream(buf, H_POS), buffer.get_stream(buf, H_NRM), buffer.get_stream(buf, H_COL)
+	local pos, nrm, col = out.pos, out.nrm, out.col
+	if nv == 0 then
+		for i = 1, 9 do sp[i] = 0; sn[i] = 0; sc[i] = 0 end
+	else
+		for i = 1, nv * 3 do sp[i] = pos[i]; sn[i] = nrm[i]; sc[i] = col[i] end
+	end
+	return buf
+end
+
+local function mesh_chunk(self, id)
+	local cx, cy, cz = world.chunk_coords(id)
+	local nv, x0, y0, z0, x1, y1, z1 = world.mesh_chunk(cx, cy, cz, self.out)
+	local c = self.chunks[id]
+	if nv == 0 and not c then return 0 end
+	local buf = fill_buffer(nv, self.out)
+	if nv > 0 then
+		buffer.set_metadata(buf, hash("AABB"), { x0, y0, z0, x1, y1, z1 }, buffer.VALUE_TYPE_FLOAT32)
+	end
+	if not c then
+		local goid = factory.create("#chunkfactory", vmath.vector3(0, 0, 0))
+		local path = "/chunk_" .. id .. ".bufferc"
+		local res = resource.create_buffer(path, { buffer = buf })
+		c = { go = goid, url = msg.url(nil, goid, "mesh"), path = path, tris = 0 }
+		go.set(c.url, "vertices", res)
+		self.chunks[id] = c
+		self.chunk_count = self.chunk_count + 1
+	else
+		resource.set_buffer(c.path, buf)
+	end
+	self.tris = self.tris - c.tris + floor(nv / 3)
+	c.tris = floor(nv / 3)
+	return nv
+end
+
+---------------------------------------------------------------- keeper mesh (cone, head, lantern)
+-- Local frame: Y up, Z forward, so +X points to the keeper's LEFT; the lantern is on the right, as in the other ports.
+local LANTERN = { -0.35, 0.6, 0.15 }
+local function build_keeper()
+	local P, Nn, C = {}, {}, {}
+	local function tri(a, b, c, col)
+		local ux, uy, uz = b[1] - a[1], b[2] - a[2], b[3] - a[3]
+		local wx, wy, wz = c[1] - a[1], c[2] - a[2], c[3] - a[3]
+		local nx, ny, nz = uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx
+		local l = sqrt(nx * nx + ny * ny + nz * nz); if l < 1e-9 then return end
+		for _, p in ipairs({ a, b, c }) do
+			P[#P + 1] = p[1]; P[#P + 1] = p[2]; P[#P + 1] = p[3]
+			Nn[#Nn + 1] = nx / l; Nn[#Nn + 1] = ny / l; Nn[#Nn + 1] = nz / l
+			C[#C + 1] = col.x; C[#C + 1] = col.y; C[#C + 1] = col.z; C[#C + 1] = col.w
+		end
+	end
+	-- cone: radius 0.35, height 0.9, 12 sides
+	local cloak = linear(hex(0xA32E52))
+	for s = 0, 11 do
+		local a0, a1 = TAU * s / 12, TAU * (s + 1) / 12
+		local p0 = { 0.35 * cos(a0), 0, 0.35 * sin(a0) }
+		local p1 = { 0.35 * cos(a1), 0, 0.35 * sin(a1) }
+		tri(p0, { 0, 0.9, 0 }, p1, cloak)
+		tri(p0, p1, { 0, 0, 0 }, cloak)
+	end
+	local function sphere(cx, cy, cz, r, col, rings, segs)
+		local function pt(i, j)
+			local th, ph = math.pi * i / rings, TAU * j / segs
+			return { cx + r * sin(th) * cos(ph), cy + r * cos(th), cz + r * sin(th) * sin(ph) }
+		end
+		for i = 0, rings - 1 do for j = 0, segs - 1 do
+			local a, b, c, d = pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)
+			tri(a, d, c, col); tri(a, c, b, col)
+		end end
+	end
+	sphere(0, 1.0, 0, 0.22, linear(hex(0xF2D2B6)), 8, 12)
+	sphere(LANTERN[1], LANTERN[2], LANTERN[3], 0.08, linear(hex(0xFFD27A, 0)), 6, 8) -- alpha 0: emissive
+	local nv = #P / 3
+	local buf = buffer.create(nv, DECL4)
+	local sp, sn, sc = buffer.get_stream(buf, H_POS), buffer.get_stream(buf, H_NRM), buffer.get_stream(buf, H_COL)
+	for i = 1, #P do sp[i] = P[i]; sn[i] = Nn[i] end
+	for i = 1, #C do sc[i] = C[i] end
+	local res = resource.create_buffer("/keeper_runtime.bufferc", { buffer = buf })
+	go.set("/keeper#mesh", "vertices", res)
+end
+
+-- quaternion from an orthonormal basis (columns x, y, z)
+local function quat_from_basis(x, y, z)
+	local m00, m01, m02 = x.x, y.x, z.x
+	local m10, m11, m12 = x.y, y.y, z.y
+	local m20, m21, m22 = x.z, y.z, z.z
+	local tr = m00 + m11 + m22
+	if tr > 0 then
+		local s = sqrt(tr + 1) * 2
+		return vmath.quat((m21 - m12) / s, (m02 - m20) / s, (m10 - m01) / s, 0.25 * s)
+	elseif m00 > m11 and m00 > m22 then
+		local s = sqrt(1 + m00 - m11 - m22) * 2
+		return vmath.quat(0.25 * s, (m01 + m10) / s, (m02 + m20) / s, (m21 - m12) / s)
+	elseif m11 > m22 then
+		local s = sqrt(1 + m11 - m00 - m22) * 2
+		return vmath.quat((m01 + m10) / s, 0.25 * s, (m12 + m21) / s, (m02 - m20) / s)
+	else
+		local s = sqrt(1 + m22 - m00 - m11) * 2
+		return vmath.quat((m02 + m20) / s, (m12 + m21) / s, 0.25 * s, (m10 - m01) / s)
+	end
+end
+
+---------------------------------------------------------------- flowers
+-- same positions, orientation, tint and phase as godot/flowers.gd, at scale 1.0
+local function flower_radius(d) -- marches outward from r = 40 until the density turns to air, then interpolates
+	local r = 40
+	local prev = world.sample(d.x * r, d.y * r, d.z * r)
+	while r < 60 do
+		local r2 = r + 0.1
+		local c = world.sample(d.x * r2, d.y * r2, d.z * r2)
+		if c <= 0 then return r + 0.1 * prev / (prev - c) end
+		prev, r = c, r2
+	end
+	return 50
+end
+
+local function place_flowers(self)
+	for i = 0, 1999 do
+		local u, v = noise.hash(i, 0, 0, 7), noise.hash(i, 1, 0, 7)
+		local z = 2 * u - 1
+		local a = TAU * v
+		local s = sqrt(1 - z * z)
+		local up = vmath.vector3(s * cos(a), z, s * sin(a))
+		local side = vmath.normalize(vmath.cross(up, math.abs(up.z) < 0.9 and vmath.vector3(0, 0, 1) or vmath.vector3(1, 0, 0)))
+		local tint = TINTS[floor(noise.hash(i, 2, 0, 7) * 4) + 1]
+		local phase = noise.hash(i, 3, 0, 7) * TAU
+		local id = factory.create("#flowerfactory", up * flower_radius(up), quat_from_basis(side, up, vmath.cross(side, up)))
+		go.set(msg.url(nil, id, "model"), "tint", vmath.vector4(tint.x, tint.y, tint.z, phase))
+	end
+end
+
+---------------------------------------------------------------- statistics
+local function percentile(sorted, p)
+	if #sorted == 0 then return 0 end
+	return sorted[min(#sorted, max(1, math.ceil(p / 100 * #sorted)))]
+end
+
+local function stats(list)
+	table.sort(list)
+	return { { "p50", percentile(list, 50) }, { "p95", percentile(list, 95) }, { "p99", percentile(list, 99) }, { "max", list[#list] or 0 } }
+end
+
+local function reset_minute(self)
+	self.all, self.day, self.night, self.digging = {}, {}, {}, {}
+	self.sum_ms, self.sum_dt = 0, 0
+	self.digs = {}
+	self.next_dig = 0
+	self.pending = nil
+end
+
+local NOTES = "Defold: terrain triangles only in triangles (flowers 320000 more). Meshing and digging run on the main thread in Lua "
+	.. "(no Lua threads); a dig's new mesh is drawn in the frame of the dig. Clock: socket.gettime (wall clock; Defold's Lua has no "
+	.. "monotonic one), engine_dt_s is the engine's own sum over the same frames. Shadow lookup: one hard comparison in the shader."
+
+local function report(self)
+	local lat_sum, lat_max, lat_frames, cpu_sum = 0, 0, 0, 0
+	for _, d in ipairs(self.digs) do
+		lat_sum = lat_sum + d.ms; lat_max = max(lat_max, d.ms); lat_frames = lat_frames + d.frames; cpu_sum = cpu_sum + d.cpu_ms
+	end
+	local nd = max(1, #self.digs)
+	local eng, ai = sys.get_engine_info(), graphics.get_adapter_info()
+	local n = #self.all
+	study.result(self.minute, study.encode({
+		{ "engine", "defold" },
+		{ "version", eng.version },
+		{ "variant", SHADOWS and "shadows" or "noshadows" },
+		{ "build", eng.is_debug and "debug" or "release" },
+		{ "api", self.api },
+		{ "api_version", ai.version_major .. "." .. ai.version_minor },
+		{ "minute", self.minute },
+		{ "frames", n },
+		{ "seconds", self.sum_ms / 1000 },
+		{ "size", { array = { shared.win_w or 0, shared.win_h or 0 } } },
+		{ "all", stats(self.all) },
+		{ "day", stats(self.day) },
+		{ "night", stats(self.night) },
+		{ "dig", stats(self.digging) },
+		{ "day_frames", #self.day },
+		{ "dig_latency", { { "avg_ms", lat_sum / nd }, { "max_ms", lat_max }, { "avg_frames", lat_frames / nd }, { "n", #self.digs } } },
+		{ "dig_cpu_avg_ms", cpu_sum / nd },
+		{ "triangles", self.tris },
+		{ "chunks", self.chunk_count },
+		{ "world_build_ms", self.world_build_ms },
+		{ "density_ms", self.density_ms },
+		{ "shadows", SHADOWS },
+		{ "engine_dt_s", self.sum_dt },
+		{ "jit", jit ~= nil and jit.status() == true },
+		{ "noise_ok", self.noise_ok },
+		{ "notes", NOTES },
+	}))
+end
+
+---------------------------------------------------------------- scene
+local function init_body(self)
+	study.open()
+	self.api = graphics.get_adapter_info().family
+	if study.web then self.api = "webgl2" elseif self.api == "opengles" then self.api = "gles3" end
+	study.line(string.format("STUDY_INFO api=%s adapters=%s variant=%s logcat=%s", self.api, table.concat(graphics.get_engine_adapters(), "+"),
+		SHADOWS and "shadows" or "noshadows", study.logcat))
+	self.noise_ok = noise.self_test()
+
+	self.t_build = now()
+	world.fill_density()
+	self.density_ms = (now() - self.t_build) * 1000
+	self.keeper_pos = vmath.vector3(0, world.surface_radius(0, 1, 0), 0)
+
+	self.out = world.new_mesh_out()
+	self.chunks, self.chunk_count, self.tris = {}, 0, 0
+	self.queue = 1
+	build_keeper()
+	place_flowers(self)
+
+	self.frame = 0
+	self.minute = 1
+	self.mark = 1
+	self.scene_t = 0
+	self.mem_t = 0
+	self.fps_acc, self.fps_n = 0, 0
+	reset_minute(self)
+end
+
+local function update_keeper_and_camera(self, t)
+	local th
+	if t < 20 then th = 0.06 * (t - 20) elseif t < 35 then th = 0 else th = 0.06 * (t - 35) end
+	local up = vmath.vector3(sin(th), cos(th), 0)
+	local fwd = vmath.vector3(cos(th), -sin(th), 0)
+	if t < 20 or t >= 35 then -- while the tunnel is dug the keeper stays where it stopped
+		self.keeper_pos = up * world.surface_radius(up.x, up.y, up.z)
+	end
+	local pos = self.keeper_pos
+	local side = vmath.cross(up, fwd)
+	go.set_position(pos, "/keeper")
+	go.set_rotation(quat_from_basis(side, up, fwd), "/keeper")
+
+	local eye = pos + up * 2.5 - fwd * 6
+	local head = pos + up * 1.0
+	shared.view = vmath.matrix4_look_at(eye, head, up)
+	local aspect = shared.aspect or (16 / 9)
+	local fov = math.rad(60)
+	shared.proj = vmath.matrix4_perspective(fov, aspect, 0.1, 400)
+
+	-- sun: once round Z in 60 s, overhead at t = 0; day while it is above the keeper's horizon
+	local a = TAU * t / 60
+	local sun = vmath.vector3(-sin(a), cos(a), 0)
+	local height = vmath.dot(sun, up)
+	local is_day = height > 0.001
+	shared.sun_on = is_day
+	local glow = smoothstep(-0.15, 0.2, height) -- sky and ambient fade over dusk and dawn
+	local c = shared.constants
+	c.sun_dir = vmath.vector4(sun.x, sun.y, sun.z, is_day and 1 or 0)
+	c.sun_col = SUN_COL * (is_day and 0.8 * smoothstep(-0.1, 0.15, height) or 0)
+	c.ambient = AMBIENT * (0.2 + 0.1 * glow)
+	if SHADOWS and is_day then -- one orthographic map, +-25 m around the keeper
+		shared.sun_view = vmath.matrix4_look_at(pos + sun * 60, pos, vmath.vector3(0, 0, 1))
+		shared.sun_proj = vmath.matrix4_orthographic(-25, 25, -25, 25, 1, 120)
+		c.mtx_sun = shared.to_unit * shared.sun_proj * shared.sun_view
+	end
+	local lamp = pos + side * LANTERN[1] + up * LANTERN[2] + fwd * LANTERN[3]
+	c.lamp_pos = vmath.vector4(lamp.x, lamp.y, lamp.z, 6)
+	c.lamp_col = LAMP_COL * 1.4
+	c.cam_pos = vmath.vector4(eye.x, eye.y, eye.z, 1)
+	local horizon = lerp4(SKY_H_NIGHT, SKY_H_DAY, glow)
+	c.fog_col = linear(horizon)
+	c.fog = vmath.vector4(35, 170, 0, 0)
+	c.time = vmath.vector4(t, 0, 0, 0)
+
+	local s = shared.sky
+	local f = vmath.normalize(head - eye)
+	local rgt = vmath.normalize(vmath.cross(f, up))
+	local cu = vmath.cross(rgt, f)
+	local th2 = math.tan(fov / 2)
+	local cam_up = vmath.normalize(eye)
+	s.cam_right = vmath.vector4(rgt.x, rgt.y, rgt.z, th2 * aspect)
+	s.cam_up = vmath.vector4(cu.x, cu.y, cu.z, th2)
+	s.cam_fwd = vmath.vector4(f.x, f.y, f.z, 0)
+	s.planet_up = vmath.vector4(cam_up.x, cam_up.y, cam_up.z, 0)
+	s.sky_horizon = horizon
+	s.sky_zenith = lerp4(SKY_Z_NIGHT, SKY_Z_DAY, glow)
+	return is_day
+end
+
+-- process memory in MB: VmRSS on Android, the engine's profiler in debug builds, else the Lua heap
+local function memory()
+	if study.android then
+		local fh = io.open("/proc/self/status", "r")
+		if fh then
+			local kb = string.match(fh:read("*a"), "VmRSS:%s*(%d+)")
+			fh:close()
+			if kb then return tonumber(kb) / 1024, "" end
+		end
+	end
+	if profiler and not study.web then return profiler.get_memory_usage() / 1048576, "" end
+	return collectgarbage("count") / 1024, " (Lua heap)"
+end
+
+local MARKS = { 6, 28, 50 }
+
+local function update_body(self, dt)
+	local tnow = now() -- the start of this frame
+	if self.t_last then
+		local ms = (tnow - self.t_last) * 1000
+		-- the finished frame belongs to the scene second at which it started
+		if self.t0 and (self.minute > 1 or self.scene_t >= WARMUP) then
+			local n = #self.all + 1
+			self.all[n] = ms
+			local part = self.was_day and self.day or self.night
+			part[#part + 1] = ms
+			if self.scene_t >= 20 and self.scene_t < 36 then self.digging[#self.digging + 1] = ms end
+			self.sum_ms = self.sum_ms + ms
+			self.sum_dt = self.sum_dt + dt
+		end
+		self.fps_acc, self.fps_n = self.fps_acc + ms, self.fps_n + 1
+	end
+	self.t_last = tnow
+
+	-- the frame that drew the last dig's mesh is over
+	if self.pending then
+		local p = self.pending
+		self.digs[#self.digs + 1] = { ms = (tnow - p.t0) * 1000, frames = self.frame - p.frame, cpu_ms = p.cpu_ms }
+		self.pending = nil
+	end
+
+	local t = self.t0 and tnow - self.t0 or 0
+	if t >= MINUTE then
+		report(self)
+		if STOP_AFTER and self.minute >= STOP_AFTER then sys.exit(0) end
+		-- the scene starts again; the time spent on the report is in no frame
+		self.minute = self.minute + 1
+		reset_minute(self)
+		self.t0 = now()
+		self.t_last = self.t0
+		t = 0
+	end
+	self.scene_t = t
+
+	-- start-up meshing
+	if self.queue <= 512 then
+		repeat
+			mesh_chunk(self, self.queue)
+			self.queue = self.queue + 1
+		until self.queue > 512 or now() - tnow >= MESH_BUDGET
+	end
+
+	-- digging: every 0.25 s from t = 20 s, 60 digs
+	if self.next_dig < 60 and t >= 20 + 0.25 * self.next_dig then
+		local f = self.next_dig / 59
+		local t0 = now() -- before the carve
+		local list = world.dig(0, 50 - 30 * f, 12 * f)
+		for _, id in ipairs(list) do mesh_chunk(self, id) end
+		self.pending = { t0 = t0, frame = self.frame, cpu_ms = (now() - t0) * 1000 }
+		self.next_dig = self.next_dig + 1
+	end
+
+	self.was_day = update_keeper_and_camera(self, t)
+
+	-- HUD, 4 times a second
+	if tnow - self.mem_t >= 0.25 then
+		self.mem_t = tnow
+		local mb, what = memory()
+		local avg = self.fps_n > 0 and self.fps_acc / self.fps_n or 0
+		shared.hud_text = string.format("%.0f fps  %.2f ms  %.0f MB%s", avg > 0 and 1000 / avg or 0, avg, mb, what)
+		self.fps_acc, self.fps_n = 0, 0
+	end
+
+	if self.minute == 1 and MARKS[self.mark] and t >= MARKS[self.mark] then
+		study.line("STUDY_T " .. MARKS[self.mark])
+		self.mark = self.mark + 1
+	end
+	self.frame = self.frame + 1
+
+	if not self.t0 and self.queue > 512 then
+		-- this frame draws the whole planet for the first time: the bench clock starts
+		self.world_build_ms = (now() - self.t_build) * 1000
+		study.line("STUDY_WORLD_READY")
+		study.line(string.format("STUDY_INFO world_ready_epoch=%.3f world_build_ms=%.0f chunks=%d triangles=%d", now(), self.world_build_ms, self.chunk_count, self.tris))
+		self.t0 = now()
+		self.t_last = self.t0
+	end
+end
+
+-- a release build hides Lua errors: the first one is reported with its stack
+local function guard(self, fn, ...)
+	if self.failed then return end
+	local args = { ... }
+	local ok, err = xpcall(function() fn(self, unpack(args)) end, debug.traceback)
+	if not ok then
+		self.failed = true
+		study.error(err)
+	end
+end
+
+function init(self) guard(self, init_body) end
+function update(self, dt) guard(self, update_body, dt) end

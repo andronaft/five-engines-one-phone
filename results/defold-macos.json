@@ -1,0 +1,55 @@
+{
+ "device": "  / Darwin 25.6.0",
+ "dig_latency": {
+  "count": 60,
+  "avg_frames": 1,
+  "max_ms": 16.108989715576,
+  "avg_ms": 9.0696056683858,
+  "remesh_cpu_max_ms": 15.017032623291,
+  "remesh_cpu_avg_ms": 6.3933134078979
+ },
+ "world_mesh_ms": 190.66715240479,
+ "platform": "macos",
+ "language": "Lua (LuaJIT LuaJIT 2.1.1763668258, jit true)",
+ "world_mesh_cpu_ms": 178.42149734497,
+ "window": "2560x1440 (render.get_window_*)",
+ "triangles_end": 97570,
+ "triangles_total": 96476,
+ "version": "1.14.2 (6e41e89fcf)",
+ "chunks_meshed": 190,
+ "engine": "defold",
+ "flowers_ms": 9.5510482788086,
+ "density_ms": 33.582925796509,
+ "frames": 6944,
+ "notes": "macOS: Metal is the only graphics adapter in the stock 1.14.2 engine and presentation stays locked to the 120 Hz display even with display.vsync=0, swap_interval=0 (also tried update_frequency=1000, fullscreen=1), so frame_ms p50 ~8.4 ms is the display cap; cpu_ms_per_frame shows the real cost. The engine HTTP API reports a 2560x1440 drawable for the 1280x720 window (Retina 2x although high_dpi=0). Meshing runs on the main thread in Lua (no Lua threads in Defold): start-up meshing is time-sliced at 8 ms per frame; each dig re-meshes synchronously inside the frame of the dig, so the new mesh is drawn in that same frame (avg_frames 1 = shown at the end of that frame). Frame times from socket.gettime() deltas between update() calls. Flowers: 2000 model components drawn instanced (1 draw call, per-instance tint via a material vertex attribute). No built-in shadow maps in Defold; not implemented.",
+ "startup_ms": 737.126953125,
+ "shadows": false,
+ "cpu_ms_per_frame": {
+  "p50": 2.6239999999991,
+  "p95": 4.1669999999998,
+  "p99": 4.6799999999987,
+  "what": "process CPU time per frame from os.clock() deltas, all threads (main, sound, graphics driver)",
+  "max": 16.524
+ },
+ "vsync": "display.vsync=0, swap_interval=0, update_frequency=0",
+ "draw_calls_source": "rmtp_DrawCalls from profiler.dump_frame() at t = 25 s in a debug run of the same build (release builds have no profiler)",
+ "threads_for_meshing": false,
+ "noise_test": true,
+ "draw_calls": 47,
+ "renderer": "metal 2.2",
+ "mem_mb": {
+  "end": 176.1,
+  "source": "process RSS from ps, sampled once a second (release build has no profiler module)",
+  "peak": 176.1,
+  "lua_heap_end": 29.440533638,
+  "rss_peak_mb": 176.1,
+  "rss_last_sample_mb": 176.1,
+  "rss_source": "ps -o rss sampled once a second by bench.sh"
+ },
+ "frame_ms": {
+  "p50": 8.2581043243408,
+  "max": 33.576965332031,
+  "p99": 10.79797744751,
+  "p95": 9.7811222076416
+ }
+}

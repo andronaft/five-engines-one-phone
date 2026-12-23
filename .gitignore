@@ -1,0 +1,26 @@
+# build output and dependencies of every engine
+**/node_modules/
+**/dist/
+**/target/
+**/build/
+**/.dart_tool/
+**/.godot/
+**/.internal/
+**/android/app/build/
+*.apk
+*.aab
+*.ipa
+.DS_Store
+# signing
+*.jks
+*.keystore
+*.p12
+key.properties
+.env
+__pycache__/
+threejs/out/b.log
+flutter/android/.kotlin/
+*.pass.txt
+**/out/**/*.log
+
+results/v3/.refresh_before

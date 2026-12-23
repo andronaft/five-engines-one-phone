@@ -1,0 +1,19 @@
+apk defold/out/lantern-defold-arm64-armv7-debug.apk 16049691 bytes
+defold/out/lantern-defold-arm64-armv7-debug.apk: 1 file pushed, 0 skipped. 77.5 MB/s (16049691 bytes in 0.198s)
+Performing Push Install
+Success
+host load 162.98 153.75 96.20
+Starting: Intent { cmp=com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity
+TotalTime: 1341
+WaitTime: 1384
+Complete
+no FIRST_FRAME line in 30 s
+shot 6 at 6
+t=9s  TOTAL PSS: 176435 TOTAL RSS: 204504 TOTAL SWAP PSS: 11560
+t=19s  TOTAL PSS: 184924 TOTAL RSS: 210260 TOTAL SWAP PSS: 15374
+shot 28 at 28
+process ended at 28 s
+launch 1797819113.127

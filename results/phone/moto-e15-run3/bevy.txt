@@ -1,0 +1,40 @@
+apk bevy/out/lantern_bevy-armeabi-v7a.apk 44450158 bytes
+bevy/out/lantern_bevy-armeabi-v7a.apk: 1 file pushed, 0 skipped. 68.9 MB/s (44450158 bytes in 0.615s)
+Performing Push Install
+Success
+host load 7.82 12.67 27.56
+Starting: Intent { cmp=com.lanternroot.enginestudy.bevy/android.app.NativeActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.lanternroot.enginestudy.bevy/android.app.NativeActivity
+TotalTime: 4246
+WaitTime: 4327
+Complete
+shot 6 at 6
+t=9s  TOTAL PSS: 85389 TOTAL RSS: 112260 TOTAL SWAP PSS: 8010
+t=19s  TOTAL PSS: 97482 TOTAL RSS: 126956 TOTAL SWAP PSS: 6905
+shot 28 at 28
+t=39s  TOTAL PSS: 94894 TOTAL RSS: 124340 TOTAL SWAP PSS: 6925
+t=49s  TOTAL PSS: 94872 TOTAL RSS: 124340 TOTAL SWAP PSS: 6925
+shot 50 at 50
+t=79s  TOTAL PSS: 94836 TOTAL RSS: 124340 TOTAL SWAP PSS: 6925
+no result line in 85 s
+launch 1797821014.512
+--- log of com.lanternroot.enginestudy.bevy
+         1797821014.672  1781  2479 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.lanternroot.enginestudy.bevy/android.app.NativeActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+         1797821014.701  1781  1819 I ActivityManager: Start proc 6142:com.lanternroot.enginestudy.bevy/u0a376 for next-top-activity {com.lanternroot.enginestudy.bevy/android.app.NativeActivity}
+         1797821014.703  1781  1815 D DexOptExtImpl: com.lanternroot.enginestudy.bevy reason is 1 abi is armeabi-v7a
+         1797821014.874  1781  1871 D CoreBackPreview: Window{4944fc u0 Splash Screen com.lanternroot.enginestudy.bevy}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@35f23d, mPriority=0, mIsAnimationCallback=false}
+         1797821018.309  6142  6142 V Activity: setSpecialColorModePackage currentPkg= com.lanternroot.enginestudy.bevy lastPkg=null currentUser=0
+         1797821018.562  1781  7052 D CoreBackPreview: Window{901e78f u0 com.lanternroot.enginestudy.bevy/android.app.NativeActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c3ce3fa, mPriority=0, mIsAnimationCallback=false}
+         1797821018.925  1781  3751 D CoreBackPreview: Window{4944fc u0 Splash Screen com.lanternroot.enginestudy.bevy EXITING}: Setting back callback null
+         1797821025.140  1781  1808 I PowerHalWrapper: amsBoostNotify pid:6142,activity:android.app.NativeActivity, package:com.lanternroot.enginestudy.bevy, mProcessCreatePackcom.lanternroot.enginestudy.bevy 
+         1797821025.141  1781  1808 I mtkpower_client: [Legacy][PowerHal_Wrap_notifyAppState] com.lanternroot.enginestudy.bevy/android.app.NativeActivity pid=6142 state:0
+         1797821025.141  1110  1205 I libPowerHal: [perfNotifyAppState] pack:com.lanternroot.enginestudy.bevy, act:android.app.NativeActivity, state:0, pid:6142, uid:10376, fps:90
+         1797821025.186  1781  3751 D CoreBackPreview: Window{901e78f u0 com.lanternroot.enginestudy.bevy/android.app.NativeActivity}: Setting back callback null
+         1797821025.237  1781  4089 W InputManager-JNI: Input channel object '901e78f com.lanternroot.enginestudy.bevy/android.app.NativeActivity (client)' was disposed without first being removed with the input manager!
+         1797821025.274  1781  4089 W InputManager-JNI: Input channel object 'Letterbox_left_ActivityRecord{a34c421 u0 com.lanternroot.enginestudy.bevy/android.app.NativeActivity t1428} (client)' was disposed without first being removed with the input manager!
+         1797821025.275  1781  4089 W InputManager-JNI: Input channel object 'Letterbox_top_ActivityRecord{a34c421 u0 com.lanternroot.enginestudy.bevy/android.app.NativeActivity t1428} (client)' was disposed without first being removed with the input manager!
+         1797821025.276  1781  4089 W InputManager-JNI: Input channel object 'Letterbox_right_ActivityRecord{a34c421 u0 com.lanternroot.enginestudy.bevy/android.app.NativeActivity t1428} (client)' was disposed without first being removed with the input manager!
+         1797821025.277  1781  4089 W InputManager-JNI: Input channel object 'Letterbox_bottom_ActivityRecord{a34c421 u0 com.lanternroot.enginestudy.bevy/android.app.NativeActivity t1428} (client)' was disposed without first being removed with the input manager!
+         1797821028.813  1115  1407 D SurfaceFlinger: [SF client] REMOVE (0xdfd54750) for (6142:com.lanternroot.enginestudy.bevy)

@@ -1,0 +1,49 @@
+# The real game on the moto e15, 21 December 2026: one commit, one line of project.godot different. Runs taken in turns. Debug builds.
+BENCH start moto e15 MT6769V/CB cores 8 Mali-G52 MC2 arm32
+BENCH renderer gl_compatibility scale 0.69999998807907 high false size (1604, 720)
+BENCH part walk p50 16.7 p95 22.2 ms, gpu p50 0.0 ms
+BENCH part walk 2 p50 16.7 p95 20.8 ms, gpu p50 0.0 ms
+BENCH part dig down p50 33.3 p95 37.5 ms, gpu p50 0.0 ms
+BENCH part tunnel p50 33.3 p95 38.2 ms, gpu p50 0.0 ms
+BENCH part walk below p50 33.3 p95 33.5 ms, gpu p50 0.0 ms
+BENCH done frame ms p50 28.0 p95 34.7 p99 43.0 worst 148.3 static mem max 64.8 MB frames 3476
+BENCH start moto e15 MT6769V/CB cores 8 Mali-G52 MC2 arm32
+BENCH renderer mobile scale 0.69999998807907 high false size (1604, 720)
+BENCH part walk p50 33.3 p95 48.5 ms, gpu p50 20.5 ms
+BENCH part walk 2 p50 33.3 p95 43.0 ms, gpu p50 21.8 ms
+BENCH part dig down p50 49.9 p95 80.7 ms, gpu p50 39.9 ms
+BENCH part tunnel p50 50.0 p95 73.1 ms, gpu p50 40.0 ms
+BENCH part walk below p50 51.7 p95 77.1 ms, gpu p50 41.7 ms
+BENCH done frame ms p50 43.9 p95 70.7 p99 89.1 worst 148.0 static mem max 75.8 MB frames 2006
+BENCH start moto e15 MT6769V/CB cores 8 Mali-G52 MC2 arm32
+BENCH renderer gl_compatibility scale 0.69999998807907 high false size (1604, 720)
+BENCH part walk p50 22.2 p95 25.0 ms, gpu p50 0.0 ms
+BENCH part walk 2 p50 22.2 p95 23.9 ms, gpu p50 0.0 ms
+BENCH part dig down p50 33.3 p95 38.4 ms, gpu p50 0.0 ms
+BENCH part tunnel p50 33.3 p95 36.1 ms, gpu p50 0.0 ms
+BENCH part walk below p50 33.3 p95 33.5 ms, gpu p50 0.0 ms
+BENCH done frame ms p50 29.9 p95 35.0 p99 46.1 worst 150.0 static mem max 65.4 MB frames 3150
+BENCH start moto e15 MT6769V/CB cores 8 Mali-G52 MC2 arm32
+BENCH renderer mobile scale 0.69999998807907 high false size (1604, 720)
+BENCH part walk p50 33.3 p95 45.0 ms, gpu p50 20.4 ms
+BENCH part walk 2 p50 33.3 p95 44.0 ms, gpu p50 20.6 ms
+BENCH part dig down p50 52.1 p95 93.3 ms, gpu p50 43.1 ms
+BENCH part tunnel p50 54.2 p95 77.5 ms, gpu p50 44.5 ms
+BENCH part walk below p50 53.3 p95 81.3 ms, gpu p50 44.8 ms
+BENCH done frame ms p50 45.1 p95 74.0 p99 93.8 worst 143.3 static mem max 75.9 MB frames 1977
+BENCH start moto e15 MT6769V/CB cores 8 Mali-G52 MC2 arm32
+BENCH renderer gl_compatibility scale 0.69999998807907 high false size (1604, 720)
+BENCH part walk p50 21.9 p95 23.8 ms, gpu p50 0.0 ms
+BENCH part walk 2 p50 16.7 p95 23.7 ms, gpu p50 0.0 ms
+BENCH part dig down p50 33.0 p95 39.9 ms, gpu p50 0.0 ms
+BENCH part tunnel p50 33.3 p95 40.7 ms, gpu p50 0.0 ms
+BENCH part walk below p50 38.1 p95 39.6 ms, gpu p50 0.0 ms
+BENCH done frame ms p50 28.3 p95 39.0 p99 46.8 worst 149.9 static mem max 64.9 MB frames 3199
+BENCH start moto e15 MT6769V/CB cores 8 Mali-G52 MC2 arm32
+BENCH renderer mobile scale 0.69999998807907 high false size (1604, 720)
+BENCH part walk p50 33.3 p95 47.3 ms, gpu p50 20.6 ms
+BENCH part walk 2 p50 33.3 p95 44.4 ms, gpu p50 21.7 ms
+BENCH part dig down p50 50.6 p95 86.6 ms, gpu p50 40.9 ms
+BENCH part tunnel p50 53.6 p95 79.8 ms, gpu p50 43.4 ms
+BENCH part walk below p50 50.0 p95 72.9 ms, gpu p50 42.8 ms
+BENCH done frame ms p50 45.5 p95 69.5 p99 92.3 worst 144.6 static mem max 75.9 MB frames 1978

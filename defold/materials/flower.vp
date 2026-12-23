@@ -1,0 +1,35 @@
+#version 140
+in highp vec4 position;
+in mediump vec3 normal;
+in mediump vec2 texcoord0;
+// per instance (Defold switches to instanced drawing when the material has per-instance attributes)
+in highp mat4 mtx_world;
+in mediump vec4 tint;   // rgb tint (linear), w = sway phase
+
+out highp vec3 var_wpos;
+out highp vec3 var_spos;
+out mediump vec3 var_normal;
+out mediump vec3 var_color;
+
+uniform vs_uniforms
+{
+    highp mat4 mtx_view;
+    highp mat4 mtx_proj;
+    highp mat4 mtx_sun;
+    highp vec4 time;     // x = seconds
+};
+
+void main()
+{
+    vec3 p = position.xyz;
+    // wind: offset = 0.05 * height * sin(time * 2 + phase), along the flower's local x
+    p.x += 0.05 * p.y * sin(time.x * 2.0 + tint.w);
+    vec4 w = mtx_world * vec4(p, 1.0);
+    var_wpos = w.xyz;
+    var_spos = (mtx_sun * w).xyz;
+    var_normal = mat3(mtx_world) * normal;
+    const vec3 green = vec3(0.0482, 0.2051, 0.0423);   // #3E7D3A, linear
+    const vec3 yellow = vec3(0.9301, 0.6376, 0.0887);  // #F7D154, linear
+    var_color = texcoord0.x < 0.25 ? green : (texcoord0.x < 0.75 ? yellow : tint.rgb);
+    gl_Position = mtx_proj * mtx_view * w;
+}

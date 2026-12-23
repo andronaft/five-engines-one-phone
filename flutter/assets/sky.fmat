@@ -1,0 +1,17 @@
+// Sky gradient around the keeper's up vector: horizon colour -> zenith colour.
+// The app lerps both colours to the night pair when the sun is below the horizon.
+material {
+  name: "LanternSky",
+  parameters: [
+    { type: vec3, name: horizon, default: [0.52, 0.77, 0.85] },
+    { type: vec3, name: zenith, default: [0.07, 0.33, 0.75] },
+    { type: vec3, name: up, default: [0.0, 1.0, 0.0] },
+  ],
+}
+
+sky {
+  vec3 Sky(vec3 direction) {
+    float t = clamp(dot(normalize(direction), material_params.up), 0.0, 1.0);
+    return mix(material_params.horizon, material_params.zenith, sqrt(t));
+  }
+}

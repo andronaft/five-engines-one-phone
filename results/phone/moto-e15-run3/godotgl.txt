@@ -1,0 +1,21 @@
+apk godot/out/godot-study-gl-debug.apk 55534888 bytes
+godot/out/godot-study-gl-debug.apk: 1 file pushed, 0 skipped. 33.0 MB/s (55534888 bytes in 1.606s)
+Performing Push Install
+Success
+host load 9.95 16.05 31.71
+Starting: Intent { cmp=com.dredev.enginestudy.godot/com.godot.game.GodotAppLauncher }
+Status: ok
+LaunchState: COLD
+Activity: com.dredev.enginestudy.godot/com.godot.game.GodotApp
+TotalTime: 3647
+WaitTime: 3666
+Complete
+shot 6 at 6
+t=9s  TOTAL PSS: 410574 TOTAL RSS: 399268 TOTAL SWAP PSS: 49498
+shot 28 at 28
+t=49s  TOTAL PSS: 387433 TOTAL RSS: 339964 TOTAL SWAP PSS: 81128
+shot 50 at 50
+t=59s  TOTAL PSS: 403481 TOTAL RSS: 361548 TOTAL SWAP PSS: 76321
+process ended at 61 s
+launch 1797820848.674
+         1797820925.692  3720  3868 I godot   : BENCH_JSON {"chunks_meshed":190,"density_ms":2459.166,"device":"moto e15 / MT6769V/CB / 8 threads","dig_latency":{"avg_frames":2.25,"avg_ms":100.43825,"max_ms":130.284,"measured":60},"draw_calls":{"avg":76.9092105263158,"max":155,"source":"Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME, includes shadow passes"},"engine":"godot","flower_triangles":160,"frame_ms":{"max":658.674,"p50":37.131,"p95":46.405,"p99":49.449},"frames":1520,"gpu_ms":{"max":0.0,"p50":0.0,"p95":0.0,"p99":0.0},"language":"GDScript","main_thread_cpu_ms":{"max":1380.89298535156,"p50":7.46099984741211,"p95":19.1569995956421,"p99":40.4050016479492},"mem_mb":{"end":53.7399778366089,"peak":54.1415863037109,"source":"Performance.MEMORY_STATIC (engine heap; 0 in release builds)"},"notes":"Density grid and surface nets in GDScript on WorkerThreadPool (one task per chunk); ArrayMesh created on the main thread. Flowers: one MultiMeshInstance3D (no shadow casting). startup_ms = engine clock (starts at process init) when the first frame has been drawn (R

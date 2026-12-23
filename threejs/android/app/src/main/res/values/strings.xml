@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lantern Planet three.js</string>
+    <string name="title_activity_main">Lantern Planet three.js</string>
+    <string name="package_name">study.lanternplanet.threejs</string>
+    <string name="custom_url_scheme">study.lanternplanet.threejs</string>
+</resources>

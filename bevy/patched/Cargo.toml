@@ -1,0 +1,67 @@
+[package]
+name = "lantern_bevy"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "lantern_bevy"
+crate-type = ["lib", "cdylib"]
+
+[[bin]]
+name = "lantern_bevy"
+path = "src/main.rs"
+
+[features]
+default = ["shadows"]
+# The two compile-time switches of round 2 (build_v2.sh).
+shadows = []
+# OpenGL ES instead of Vulkan. Bevy compiles only wgpu's Vulkan backend on Android. wgpu's own `gles` feature would add
+# one crate to Cargo.lock (wgpu-core-deps-emscripten, never compiled here), and this study adds none. So the GL code of
+# wgpu-hal is switched on through the crate below, and build_v2.sh passes `--cfg gles`, which is all that feature sets.
+gles = ["dep:wgpu-core-deps-windows-linux-android"]
+# Mac only, to look at the GLES build without a phone: wgpu's GL backend on ANGLE (needs libEGL.dylib on the library path).
+angle = ["gles", "dep:wgpu", "wgpu/angle"]
+
+[dependencies]
+bevy = "0.20.1"
+libc = "0.2"
+# The wgpu that Bevy uses; named only to switch its features.
+wgpu = { version = "30", default-features = false, optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies.wgpu-core-deps-windows-linux-android]
+version = "30"
+features = ["gles"]
+optional = true
+
+# Desktop. build_v2.sh sets fat LTO, one codegen unit and strip for the APKs through CARGO_PROFILE_RELEASE_*.
+[profile.release]
+codegen-units = 16
+
+# Android: winit needs an activity backend. NativeActivity needs no Java/Gradle side (cargo-apk packs it).
+[target.'cfg(target_os = "android")'.dependencies]
+bevy = { version = "0.20.1", features = ["android-native-activity"] }
+
+[package.metadata.android]
+package = "com.lanternroot.enginestudy.bevy"
+apk_name = "lantern_bevy"
+build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
+resources = "res"
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 35
+
+[package.metadata.android.application]
+label = "Lantern Bevy"
+theme = "@style/Study"
+debuggable = false
+
+[package.metadata.android.application.activity]
+orientation = "landscape"
+# Android must not restart the activity for any of these: the event loop cannot be created twice in one process.
+config_changes = "orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|uiMode|colorMode|keyboard|keyboardHidden|navigation|touchscreen|layoutDirection|locale|mcc|mnc"
+resizeable_activity = true
+
+# Only here, not in ../Cargo.toml: see NOTICE.
+[patch.crates-io]
+wgpu-hal = { path = "wgpu-hal" }

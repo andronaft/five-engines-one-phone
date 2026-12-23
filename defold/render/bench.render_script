@@ -1,0 +1,100 @@
+-- Render pipeline for the bench: sun shadow map (by day), sky, terrain, keeper, flowers (instanced), GUI.
+local shared = require("main.shared")
+
+local SHADOWS = sys.get_config_int("study.shadows", 0) == 1
+local SHADOW_SIZE = 2048
+
+function init(self)
+	self.p_sky = render.predicate({ "sky" })
+	self.p_terrain = render.predicate({ "terrain" })
+	self.p_keeper = render.predicate({ "keeper" })
+	self.p_flower = render.predicate({ "flower" })
+	self.p_gui = render.predicate({ "gui" })
+	self.p_text = render.predicate({ "debug_text" })
+	self.cb = render.constant_buffer()
+	self.skycb = render.constant_buffer()
+	self.clear = {
+		[graphics.BUFFER_TYPE_COLOR0_BIT] = vmath.vector4(0.75, 0.89, 0.93, 1),
+		[graphics.BUFFER_TYPE_DEPTH_BIT] = 1,
+		[graphics.BUFFER_TYPE_STENCIL_BIT] = 0,
+	}
+	if SHADOWS then
+		-- one 2048 x 2048 depth texture, no colour attachment
+		self.shadow_rt = render.render_target("sun_shadow", {
+			[graphics.BUFFER_TYPE_DEPTH_BIT] = {
+				format = graphics.TEXTURE_FORMAT_DEPTH, width = SHADOW_SIZE, height = SHADOW_SIZE,
+				min_filter = graphics.TEXTURE_FILTER_NEAREST, mag_filter = graphics.TEXTURE_FILTER_NEAREST,
+				u_wrap = graphics.TEXTURE_WRAP_CLAMP_TO_EDGE, v_wrap = graphics.TEXTURE_WRAP_CLAMP_TO_EDGE,
+				flags = render.TEXTURE_BIT,
+			},
+		})
+		self.shadow_clear = { [graphics.BUFFER_TYPE_DEPTH_BIT] = 1 }
+	end
+end
+
+-- by day only: terrain and keeper into the sun's depth map
+local function shadow_pass(self)
+	render.set_render_target(self.shadow_rt)
+	render.set_viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE)
+	render.set_depth_mask(true)
+	render.clear(self.shadow_clear)
+	render.disable_state(graphics.STATE_BLEND)
+	render.enable_state(graphics.STATE_DEPTH_TEST)
+	render.enable_state(graphics.STATE_CULL_FACE)
+	render.set_view(shared.sun_view)
+	render.set_projection(shared.sun_proj)
+	render.enable_material("depth")
+	render.draw(self.p_terrain, { frustum = shared.sun_proj * shared.sun_view })
+	render.draw(self.p_keeper)
+	render.disable_material()
+	render.set_render_target(render.RENDER_TARGET_DEFAULT)
+end
+
+function update(self)
+	local w, h = render.get_window_width(), render.get_window_height()
+	if w <= 0 or h <= 0 then return end
+	shared.aspect = w / h
+	shared.win_w, shared.win_h = w, h
+
+	if SHADOWS and shared.view and shared.sun_on then shadow_pass(self) end
+
+	render.set_viewport(0, 0, w, h)
+	render.set_depth_mask(true)
+	render.set_stencil_mask(0xff)
+	render.clear(self.clear)
+
+	if shared.view then
+		render.set_view(shared.view)
+		render.set_projection(shared.proj)
+		local frustum = shared.proj * shared.view
+		for k, v in pairs(shared.constants) do self.cb[k] = v end
+		for k, v in pairs(shared.sky) do self.skycb[k] = v end
+
+		render.disable_state(graphics.STATE_BLEND)
+		render.disable_state(graphics.STATE_DEPTH_TEST)
+		render.set_depth_mask(false)
+		render.draw(self.p_sky, { constants = self.skycb })
+
+		if SHADOWS then render.enable_texture("shadow_map", self.shadow_rt, graphics.BUFFER_TYPE_DEPTH_BIT) end
+		render.enable_state(graphics.STATE_DEPTH_TEST)
+		render.set_depth_mask(true)
+		render.enable_state(graphics.STATE_CULL_FACE)
+		render.draw(self.p_terrain, { frustum = frustum, constants = self.cb })
+		render.draw(self.p_keeper, { constants = self.cb })
+		render.disable_state(graphics.STATE_CULL_FACE)
+		render.draw(self.p_flower, { frustum = frustum, constants = self.cb })
+		render.disable_state(graphics.STATE_DEPTH_TEST)
+		if SHADOWS then render.disable_texture("shadow_map") end
+	end
+
+	render.set_depth_mask(false)
+	render.set_view(vmath.matrix4())
+	render.set_projection(vmath.matrix4_orthographic(0, w, 0, h, -1, 1))
+	render.enable_state(graphics.STATE_BLEND)
+	render.set_blend_func(graphics.BLEND_FACTOR_SRC_ALPHA, graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
+	render.enable_state(graphics.STATE_STENCIL_TEST)
+	render.draw(self.p_gui)
+	render.draw(self.p_text)
+	render.disable_state(graphics.STATE_STENCIL_TEST)
+	render.disable_state(graphics.STATE_BLEND)
+end

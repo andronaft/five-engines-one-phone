@@ -1,0 +1,31 @@
+== defold
+apk defold/out/lantern-defold-arm64-debug.apk 8631677 bytes
+Performing Streamed Install
+Success
+activity com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity
+Starting: Intent { cmp=com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity
+TotalTime: 495
+WaitTime: 497
+Complete
+t=5s pid=26707  TOTAL 71526 61464 248 4713 153088 64182 56340 3220
+t=10s pid=26707  TOTAL 84872 73736 6140 142 174032 74747 66098 3285
+t=15s pid=26707  TOTAL 94447 83308 6140 142 183664 82635 73456 3368
+t=21s pid=26707  TOTAL 98200 87040 6140 142 187556 85467 76344 3142
+t=26s pid=26707  TOTAL 106374 95204 6140 141 195800 92087 82456 3487
+t=31s pid=26707  TOTAL 112738 97036 10668 141 202168 97179 87413 3597
+t=36s pid=26707  TOTAL 116810 101108 10668 141 206240 99260 89943 3441
+t=41s pid=26707  TOTAL 117625 101912 10668 140 207068 99995 90192 3474
+t=47s pid=26707  TOTAL 118176 102464 10668 139 207620 100251 90195 3728
+t=52s pid=26707  TOTAL 118500 102784 10668 139 207948 100252 90192 3737
+t=57s pid=26707  TOTAL 118604 102888 10668 139 208052 100252 90199 3740
+t=62s pid=26707  TOTAL 118616 102888 10668 139 208076 100252 90208 3736
+t=67s pid=dead 
+t=72s pid=dead 
+t=77s pid=dead 
+12-20 12:52:17.031 26707 26732 D defold  : DEBUG:SCRIPT: FIRST_FRAME_SINCE_INIT 1894
+12-20 12:52:32.775 26707 26732 D defold  : DEBUG:SCRIPT: WORLD_MESHED 16418 ms wall, 9436 ms cpu, 190 chunks, 96476 triangles
+12-20 12:53:16.406 26707 26732 D defold  : DEBUG:SCRIPT: RESULT_JSON {"version":"1.14.2 (6e41e89fcf)","draw_calls":-1,"renderer":"opengles 3.1","mem_mb":{"peak":199.91796875,"lua_heap_end":24.425788879395,"source":"profiler.get_memory_usage() (process resident memory as the OS reports it)","end":199.89453125},"device":"Google sdk_gphone64_arm64 \/ Android 13","dig_latency":{"max_ms":145.73097229004,"avg_ms":91.630371411641,"remesh_cpu_max_ms":89.864015579224,"remesh_cpu_avg_ms":13.793794314067,"count":60,"avg_frames":1},"world_mesh_ms":16417.61803627,"world_mesh_cpu_ms":9435.8215332031,"platform":"android","language":"Lua (LuaJIT LuaJIT 2.1.1763668258, jit false)","frame_ms":{"max":214.86186981201,"p99":151.80897712708,"p50":81.143856048584,"p95":118.43800544739},"threads_for_meshing":false,"triangles_end":97570,"triangles_total":96476,"noise_test":true,"chunks_meshed":190,"engine":"defold","flowers_ms":158.49995613098,"density_ms":1053.8439750671,"frames":699,"notes":"Meshing on the main thread in Lua: start-up meshing time-sliced at 8 ms per frame;
+done defold

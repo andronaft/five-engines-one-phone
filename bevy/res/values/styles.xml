@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The whole screen: no title, no status bar. -->
+<resources>
+    <style name="Study" parent="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+</resources>

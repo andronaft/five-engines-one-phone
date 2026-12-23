@@ -1,0 +1,20 @@
+apk defold/out/lantern-defold-arm64-armv7-debug.apk 16049691 bytes
+defold/out/lantern-defold-arm64-armv7-debug.apk: 1 file pushed, 0 skipped. 77.6 MB/s (16049691 bytes in 0.197s)
+Performing Push Install
+Success
+host load 12.62 19.09 41.88
+Starting: Intent { cmp=com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.dredev.enginestudy.defold/com.dynamo.android.DefoldActivity
+TotalTime: 1490
+WaitTime: 1506
+Complete
+no FIRST_FRAME line in 30 s
+shot 6 at 6
+t=9s  TOTAL PSS: 183302 TOTAL RSS: 212516 TOTAL SWAP PSS: 9918
+t=19s  TOTAL PSS: 186628 TOTAL RSS: 217144 TOTAL SWAP PSS: 9540
+shot 28 at 28
+process ended at 28 s
+launch 1797820427.162
+RESULT_JSON {"renderer":"opengles 3.2","mem_mb":{"source":"profiler.get_memory_usage() (process resident memory as the OS reports it)","peak":185.59765625,"lua_heap_end":27.529519081116,"end":177.42578125},"device":"motorola moto e15 \/ Android 14","dig_latency":{"remesh_cpu_max_ms":55.650949478149,"remesh_cpu_avg_ms":29.450750350952,"count":60,"avg_frames":1,"max_ms":65.135955810547,"avg_ms":39.145680268606},"version":"1.14.2 (6e41e89fcf)","world_mesh_ms":3812.8581047058,"platform":"android","language":"Lua (LuaJIT LuaJIT 2.1.1763668258, jit false)","world_mesh_cpu_ms":2252.7892589569,"window":"1604x720 (render.get_window_*)","triangles_end":97570,"triangles_total":96476,"threads_for_meshing":false,"chunks_meshed":190,"engine":"defold","flowers_ms":270.55406570435,"density_ms":1891.2608623505,"frames":5576,"notes":"macOS: Metal is the only graphics adapter in the stock 1.14.2 engine and presentation stays locked to the 120 Hz display even with display.vsync=0, swap_interval=0 (also tried update_frequency=1000, fullscreen=1), so frame_ms p50 ~8.4 ms is the display cap; cpu_ms_per_frame shows the real cost. The engine HTTP API reports a 2560x1440 drawable for the 1280x720 window (Retina 2x although high_dpi=0). Meshing runs on the main thread in Lua (no Lua threads in Defold): start-up meshing is time-sliced at 8 ms per frame; each dig re-meshes synchronously inside the frame of the dig, so the new mesh is drawn in that same frame (avg_frames 1 = shown at the end of that frame). Frame times from socket.gettime() deltas between update() calls. Flowers: 2000 model components drawn instanced (1 draw call, per-instance tint via a material vertex attribute). No built-in shadow maps in Defold; not implemented.","startup_ms":-1,"shadows":false,"cpu_ms_per_frame":{"max":82.625,"p50":12.388000000001,"p95":19.869,"p99":34.984999999999,"what":"process CPU time per frame from os.clock() deltas, all threads (main, sound, graphics driver)"},"vsync":"display.vsync=0, swap_interval=0, update_frequency=0","draw_calls_source":"not measured","noise_test":true,"frame_ms":{"p95":12.290000915527,"max":65.171003341675,"p99":28.28311920166,"p50":10.077953338623},"draw_calls":-1}

@@ -1,0 +1,14 @@
+local shared = require("main.shared")
+
+function init(self)
+	self.stats = gui.get_node("stats")
+	self.acc = 0
+end
+
+function update(self, dt)
+	self.acc = self.acc + dt
+	if self.acc >= 0.25 then -- 4 times a second
+		self.acc = 0
+		gui.set_text(self.stats, shared.hud_text or "")
+	end
+end

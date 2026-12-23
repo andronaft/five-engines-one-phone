@@ -1,0 +1,91 @@
+{
+  "engine": "flutter",
+  "version": "Flutter 3.47.8 (Dart 3.13.7) + flutter_scene 0.25.1",
+  "variant": "dev",
+  "build": "release",
+  "api": "metal",
+  "minute": 1,
+  "frames": 6944,
+  "seconds": 58.0,
+  "size": [
+    1280,
+    720
+  ],
+  "all": {
+    "p50": 8.33,
+    "p95": 8.88,
+    "p99": 10.97,
+    "max": 21.85
+  },
+  "day": {
+    "p50": 8.33,
+    "p95": 8.81,
+    "p99": 10.92,
+    "max": 21.85
+  },
+  "night": {
+    "p50": 8.34,
+    "p95": 8.99,
+    "p99": 11.1,
+    "max": 17.52
+  },
+  "dig": {
+    "p50": 8.34,
+    "p95": 8.99,
+    "p99": 11.25,
+    "max": 17.52
+  },
+  "dig_latency": {
+    "avg_ms": 18.08,
+    "max_ms": 33.49,
+    "avg_frames": 2.18,
+    "n": 60
+  },
+  "dig_latency_raster": {
+    "avg_ms": 13.2,
+    "max_ms": 26.57,
+    "n": 60
+  },
+  "triangles": 417612,
+  "triangles_terrain": 97612,
+  "triangles_flowers": 320000,
+  "world_build_ms": 400.96,
+  "shadows": true,
+  "build_ms": {
+    "p50": 2.3,
+    "p95": 4.9,
+    "p99": 6.61,
+    "max": 16.69
+  },
+  "raster_ms": {
+    "p50": 0.73,
+    "p95": 2.16,
+    "p99": 3.81,
+    "max": 20.25
+  },
+  "frame_timings": 6945,
+  "tick_matched": [
+    7185,
+    7186
+  ],
+  "screen": [
+    2560,
+    1440
+  ],
+  "pixel_ratio": 1.0,
+  "startup_ms": 1159,
+  "draw_calls": 92,
+  "draw_calls_max": 197,
+  "rss_mb": {
+    "now": 116.75,
+    "peak": 213.95
+  },
+  "grid_ms": 255.21,
+  "world_mesh_ms": 32.04,
+  "flora_ms": 113.71,
+  "notes": "frame ms = wall-clock difference between successive onTick starts (Stopwatch); vsync cannot be turned off, the display limits the frame rate. dig: clock from before carve() to the start of the first frame after the frame that applied the last re-meshed chunk; frames = frame starts in between. dig_latency_raster: same start, stopped at rasterFinish of the frame that drew the mesh (CPU side of the raster thread, the GPU may still be working); ticks matched to a FrameTiming: 7185/7186. api is inferred from GpuContext.doesSupportFramebufferRenderMipmap; the proof is the logcat line \"Using the Impeller rendering backend\". triangles = terrain 97612 + flowers 320000 (2000 x 160); the keeper is not counted. meshing on 4 isolates; sun shadow: one cascade 2048^2 bilinear PCF 50 m, flowers receive only.",
+  "extra": {
+    "loadavg_before": "541.54 608.79 555.27",
+    "loadavg_after": "532.36 594.17 553.46"
+  }
+}

@@ -1,0 +1,9 @@
+Building macOS application...                                   
+Xcode 27 no longer requires macOS binaries to support the x86_64 architecture. To build ARM-only macOS apps now, run: "flutter config --enable-macos-arm64-only". This will become the default behavior in a future Flutter release.
+2026-12-21 01:57:26.929 xcodebuild[99753:22197430] [MT] IDESchemeActionsInvocationRecord: Device <IDEOSXSupportCore.IDEMacPlaceholder: 0xba1f19540 (Any Mac | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+✓ Built build/macos/Build/Products/Release/lantern_flutter.app (55.5MB)
+FIRST_FLUTTER_FRAME 1119
+WORLD grid_ms=297.7 mesh_ms=46.2 chunks=190 tris=96476 workers=4 flora_ms=153.0
+FIRST_FRAME 1641
+wrote ~/Desktop/mobile_sub_app/engine-study-3d/results/flutter-macos.json
+frame_ms {'p50': 8.33, 'p95': 8.57, 'p99': 9.73, 'max': 21295.17} startup_ms 1641 mem {'peak': 227.06, 'end': 183.48} dig {'avg_ms': 126.78, 'max_ms': 192.77, 'avg_frames': 2.22} draws 113

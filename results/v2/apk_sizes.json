@@ -1,0 +1,22 @@
+{
+ "defold": {
+  "apk": "defold/out/v2/defold-arm64.apk",
+  "bytes": 7763325
+ },
+ "threejs": {
+  "apk": "threejs/out/v2/threejs-webgl2-shadows.apk",
+  "bytes": 1257989
+ },
+ "bevy": {
+  "apk": "bevy/out/v2/bevy-arm64.apk",
+  "bytes": 22798760
+ },
+ "godot": {
+  "apk": "godot/out/v2/godot-arm64.apk",
+  "bytes": 25911978
+ },
+ "flutter": {
+  "apk": "flutter/out/v2/flutter-arm64.apk",
+  "bytes": 23416715
+ }
+}

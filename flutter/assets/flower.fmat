@@ -1,0 +1,34 @@
+// Flower: one shared mesh drawn with GPU instancing. Per-instance wind phase and tint.
+// Vertex colour alpha marks petals (0.5) that take the instance tint; stem/centre keep their colour (1.0).
+material {
+  name: "Flower",
+  shading_model: lit,
+  culling: none,
+  parameters: [
+    { type: float, name: time, default: 0.0 },
+  ],
+  instance_attributes: [
+    { type: float, name: phase },
+    { type: vec3, name: tint },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    // offset = 0.05 * height * sin(time * 2 + instance phase), along the flower's local X axis.
+    float h = vertex.position.y;
+    vec3 side = normalize(vertex.model_transform[0].xyz);
+    vertex.world_position += side * (0.05 * h * sin(material_params.time * 2.0 + instance_phase));
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec4 c = GetVertexColor();
+    vec3 col = c.a < 0.75 ? c.rgb * GetInstanceTint() : c.rgb;
+    material.base_color = vec4(col, 1.0);
+    material.metallic = 0.0;
+    material.roughness = 1.0;
+    PrepareMaterial(material);
+  }
+}

@@ -1,0 +1,13 @@
+patched/wgpu-hal is wgpu-hal 30.0.2 from crates.io (https://github.com/gfx-rs/wgpu, MIT OR Apache-2.0; its licence files
+LICENSE.MIT and LICENSE.APACHE are kept) with ONE file changed: src/vulkan/descriptor.rs.
+
+The change is the descriptor.rs part of wgpu pull request #11397 (backport to version 30, open on 2026-12-21; commit
+188f1ac24b4884b6bc63bc8bcd2e5999e29ba3b4), which carries #10264 by @beicause, merged on wgpu's trunk. It repairs issue #10263:
+  https://github.com/gfx-rs/wgpu/issues/10263
+  https://github.com/gfx-rs/wgpu/pull/10264
+  https://github.com/gfx-rs/wgpu/pull/11397
+When the driver answers VK_ERROR_FRAGMENTED_POOL (or OUT_OF_POOL_MEMORY), the allocator no longer panics: it resets the pool if
+no set of it is in use, otherwise it sets the pool aside until its last set is freed, and takes another or a new pool.
+Nothing in the patch is ours.
+
+Only the "vulkanpatched" APKs of ../build_v2.sh use this crate. All other builds use wgpu-hal from crates.io.

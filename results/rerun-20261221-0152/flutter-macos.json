@@ -1,0 +1,101 @@
+{
+  "engine": "flutter",
+  "version": "Flutter 3.47.8 (Dart 3.13.7) + flutter_scene 0.25.1",
+  "language": "Dart",
+  "platform": "macos",
+  "device": "Apple M1 Max, 64 GB, macOS 26.6.2",
+  "renderer": "Impeller Metal, Flutter GPU, flutter_scene",
+  "frames": 2246,
+  "frame_ms": {
+    "p50": 8.33,
+    "p95": 8.57,
+    "p99": 9.73,
+    "max": 21295.17
+  },
+  "startup_ms": 1641,
+  "world_mesh_ms": 46.24,
+  "chunks_meshed": 190,
+  "triangles_total": 441612,
+  "dig_latency": {
+    "avg_ms": 126.78,
+    "max_ms": 192.77,
+    "avg_frames": 2.22
+  },
+  "mem_mb": {
+    "peak": 227.06,
+    "end": 183.48
+  },
+  "draw_calls": 113,
+  "threads_for_meshing": true,
+  "shadows": true,
+  "notes": "frame_ms: SceneView onTick wall-clock deltas after the 2 s warm-up. Flutter has no way to turn vsync off, so frames are capped by the display refresh. mem_mb: process RSS (ProcessInfo.maxRss / currentRss); includes the mesher isolates, each holding its own 8 MB copy of the grid. dig latency: from the dig call to rasterFinish (FrameTiming) of the frame that applied the last re-meshed chunk of that dig. draw_calls: flutter_scene renderStats draws (all passes incl. shadow cascades), t>10 s.",
+  "extra": {
+    "first_flutter_frame_ms": 1119,
+    "grid_ms": 297.69,
+    "flora_ms": 153.04,
+    "terrain_triangles": 97612,
+    "flower_triangles_each": 172,
+    "mesher_isolates": 4,
+    "frame_timing_frames": 2255,
+    "frame_work_ms_build_plus_raster": {
+      "p50": 4.04,
+      "p95": 6.8,
+      "p99": 8.86,
+      "max": 169.33
+    },
+    "frame_build_ms": {
+      "p50": 2.88,
+      "p95": 5.04,
+      "p99": 6.92,
+      "max": 28.09
+    },
+    "frame_raster_ms": {
+      "p50": 0.88,
+      "p95": 1.99,
+      "p99": 4.08,
+      "max": 145.74
+    },
+    "frame_total_span_ms": {
+      "p50": 4.31,
+      "p95": 7.21,
+      "p99": 9.73,
+      "max": 184.94
+    },
+    "vsync_interval_ms": {
+      "p50": 8.33,
+      "p95": 8.34,
+      "p99": 8.35,
+      "max": 21291.67
+    },
+    "dig_latency_ui_ms_avg": 17.85,
+    "digs_measured": 60,
+    "draw_calls_max": 268,
+    "rss_peak_sampled_mb": 218.73,
+    "bench_seconds": 60.0,
+    "lifecycle_events": [
+      "1.33:inactive",
+      "1.35:hidden",
+      "1.36:inactive",
+      "17.42:hidden",
+      "17.43:inactive",
+      "24.36:hidden",
+      "24.36:inactive",
+      "25.47:hidden",
+      "25.48:inactive",
+      "47.48:hidden",
+      "47.48:inactive",
+      "60.00:hidden"
+    ],
+    "spikes_over_50ms": [
+      "2.65:76",
+      "22.46:5033",
+      "24.93:568",
+      "46.77:21295",
+      "46.95:152",
+      "47.38:94",
+      "59.48:11992"
+    ],
+    "loadavg_before": "69.78 42.11 28.87",
+    "loadavg_after": "59.03 44.58 30.73"
+  }
+}
