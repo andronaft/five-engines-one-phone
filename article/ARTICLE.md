@@ -202,3 +202,5 @@ The [repository](../README.md) has the five ports, the scripts and every run as 
 Two things would help most: a faster port from someone who knows one of these engines well, and the same runs on another phone.
 
 *An AI coding agent wrote the five ports, ran the tests on the phone and drafted this text. I chose the scene, the rules and what we published.*
+
+*First published at [zhukovskyi.space](https://zhukovskyi.space/blog/godot-defold-threejs-bevy-flutter-cheap-phone/).*

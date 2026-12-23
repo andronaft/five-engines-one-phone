@@ -3,7 +3,11 @@
 The same small 3D scene built in Godot, three.js, Bevy, Flutter (flutter_scene) and Defold, and measured on a cheap
 32-bit Android phone. Made to check the engine choice for our own game.
 
-- **Read:** [article/ARTICLE.md](article/ARTICLE.md), and [article/APPENDIX.md](article/APPENDIX.md) for the full tables, the traps and the corrections. [article/ROUND1.md](article/ROUND1.md) has the old runs on a Mac and an emulator.
+**The article with all charts and tables: [zhukovskyi.space](https://zhukovskyi.space/blog/godot-defold-threejs-bevy-flutter-cheap-phone/)**
+
+![Average frames per second of five engines on a moto e15](article/img/phone-fps.svg)
+
+- **Read:** [the article](https://zhukovskyi.space/blog/godot-defold-threejs-bevy-flutter-cheap-phone/) (a copy is in [article/ARTICLE.md](article/ARTICLE.md)), and [article/APPENDIX.md](article/APPENDIX.md) for the full tables, the traps and the corrections. [article/ROUND1.md](article/ROUND1.md) has the old runs on a Mac and an emulator.
 - **The scene and the rules:** [SPEC.md](SPEC.md), then [SPEC_V2.md](SPEC_V2.md), which overrides it for round 2, and [SPEC_V3.md](SPEC_V3.md), the rules of the runs at a steady 90 Hz. Shared noise and its test values: `common/`.
 - **The score:** [SCORING_V2.md](SCORING_V2.md), written before the phone runs of round 2. `tools/score_v2.py` does the sums and takes your own weights.
 - **The ports:** `godot/`, `threejs/`, `bevy/`, `flutter/`, `defold/`. Each has a `build_v2.sh` and a diary in `NOTES.md`.
@@ -63,3 +67,7 @@ and stops at any other question.
 ## Licence
 
 [MIT](LICENSE) for everything of ours. A few files come from other projects and keep their own licences: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Who made this
+
+Andrii Zhukovskyi ([zhukovskyi.space](https://zhukovskyi.space/)), who makes [apps and games](https://zhukovskyi.space/apps/) under the name Dre Dev.
